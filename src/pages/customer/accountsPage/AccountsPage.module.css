@@ -1,0 +1,42 @@
+.accountsPage {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.pageMessage,
+.emptyState,
+.pageError {
+  padding: 36px 20px;
+  text-align: center;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  background: #fff;
+  color: #718096;
+}
+
+.emptyState h2 {
+  color: #10264b;
+  margin: 0 0 8px;
+}
+
+.emptyState p {
+  margin: 0;
+}
+
+.pageError button {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 7px;
+  background: #2455a6;
+  color: #fff;
+  padding: 9px 15px;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .accountsPage {
+    padding: 18px 14px;
+  }
+}

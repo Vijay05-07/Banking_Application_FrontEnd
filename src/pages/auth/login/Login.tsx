@@ -83,19 +83,22 @@ function Login() {
       });
 
       console.log("Access Token Exists:", !!tokenManager.getAccessToken());
-      
+
       if (rememberMe) {
         localStorage.setItem("rememberedUsername", username.trim());
       } else {
         localStorage.removeItem("rememberedUsername");
       }
-       dispatch(setAuthenticated(true));
-
+      dispatch(setAuthenticated(true));
 
       navigate(from, { replace: true });
-
     } catch (err) {
-      authService.logout();
+      void authService.logout().catch((logoutError: unknown) => {
+        console.error(
+          "Unable to clear the session after sign-in failed:",
+          logoutError,
+        );
+      });
 
       const apiError = err as {
         response?: {

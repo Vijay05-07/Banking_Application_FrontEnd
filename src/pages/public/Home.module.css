@@ -17,7 +17,7 @@
   width: 100%;
   min-height: 100vh;
   overflow: clip;
-   padding-top: 80px;
+  padding-top: 80px;
   color: var(--text);
   font-family: "DM Sans", sans-serif;
 }
@@ -27,7 +27,7 @@
   box-sizing: border-box;
 }
 
- :global(html) {
+:global(html) {
   scroll-behavior: smooth;
 }
 
@@ -48,8 +48,6 @@
 .ctaSection {
   font-family: "DM Sans", sans-serif;
 }
-
-/* Shared headings and buttons */
 
 .sectionEyebrow {
   display: inline-block;
@@ -112,8 +110,6 @@
 .ctaButton svg {
   flex: 0 0 auto;
 }
-
-/* Hero */
 
 .hero {
   position: relative;
@@ -215,8 +211,6 @@
 .trustItem svg {
   color: var(--blue);
 }
-
-/* Hero dashboard preview */
 
 .heroVisual {
   position: relative;
@@ -674,8 +668,6 @@
   background: var(--blue-light);
 }
 
-/* Services */
-
 .sectionContainer {
   width: min(100% - 60px, 1300px);
   margin: 0 auto;
@@ -829,8 +821,6 @@
   outline: 3px solid #3474d4;
   outline-offset: 4px;
 }
-
-/* Why OrvexaBank */
 
 .whySection {
   background: #f7f9fd;
@@ -1045,8 +1035,6 @@
   color: var(--blue-highlight);
 }
 
-/* Security */
-
 .securitySection {
   padding: 92px 30px 78px;
   background:
@@ -1151,8 +1139,6 @@
   text-align: center;
 }
 
-/* Final CTA */
-
 .ctaSection {
   position: relative;
   isolation: isolate;
@@ -1218,8 +1204,6 @@
   background: #e8effb;
   transform: translateY(-2px);
 }
-
-/* Responsive */
 
 @media (max-width: 1100px) {
   .heroContainer {
@@ -1566,10 +1550,8 @@
   }
 }
 
-/* Respect reduced-motion preferences */
-
 @media (prefers-reduced-motion: reduce) {
-    :global(html) {
+  :global(html) {
     scroll-behavior: auto;
   }
 

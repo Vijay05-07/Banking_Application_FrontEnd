@@ -1,130 +1,169 @@
-import axios,{AxiosError} from "axios";
+import axios, { AxiosError, type AxiosInstance } from "axios";
 import tokenManager from "../tokenManager";
 
-
-declare module "axios"{
-  export interface InternalAxiosRequestConfig{
-    _retry?:boolean;
+declare module "axios" {
+  export interface InternalAxiosRequestConfig {
+    _retry?: boolean;
+    _sessionVersion?: number;
   }
 }
+function createApi(baseURL: string | undefined) {
+  const requestTimeout = 15000;
+  const axiosInstance = axios.create({
+    baseURL,
+    withCredentials: true,
+    timeout: requestTimeout,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8081";
+  const refreshClient = axios.create({
+    baseURL,
+    withCredentials: true,
+    timeout: requestTimeout,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
-const axiosInstance = axios.create({
-  baseURL,
-  withCredentials:true,
-  timeout: 15000, 
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
+  const accountInstance = axios.create({
+    baseURL,
+    withCredentials: true,
+    timeout: requestTimeout,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
-const refreshClient =axios.create({
-  baseURL,
-  withCredentials:true,
-  timeout: 15000,
-  headers :{
-    "Content-Type" : "application/json"
-  }
-})
+  const transactionInstance = axios.create({
+    baseURL,
+    withCredentials: true,
+    timeout: requestTimeout,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
-//shared RefreshPromise
+  let refreshPromise: {
+    sessionVersion: number;
+    promise: Promise<string>;
+  } | null = null;
 
-let refreshPromise: Promise<string> | null= null ;
+  let isRedirecting = false;
 
-let isRedirecting =false;
+  async function refreshAccessToken(sessionVersion: number): Promise<string> {
+    const response = await refreshClient.post<unknown>("/auth/refresh", {});
 
- 
-//Attach access token to every API request
-axiosInstance.interceptors.request.use(
-  (config) => {
-    const accessTokeen = tokenManager.getAccessToken();
-
-    if (accessTokeen) {
-      config.headers["Authorization"] = `Bearer ${accessTokeen}`;
-    }
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  },
-);
-
-//Refresh accessToken
-async function refreshAccessToken(): Promise<string> {
-
-  const currentSession = tokenManager.getSessionVersion();
-
-  const response = await refreshClient.post<{
-    accessToken: string;
-  }>("/auth/refresh", {});
-
-  if (currentSession !== tokenManager.getSessionVersion()) {
-    throw new Error("Authentication session has ended");
-  }
-
-  const newAccessToken = response.data.accessToken;
-
-  if (!newAccessToken) {
-    throw new Error("Access token missing in refresh response");
-  }
-
-  tokenManager.setAccessToken(newAccessToken);
-
-  return newAccessToken;
-}
-
-export function restoreSession(): Promise<string> {
-  if (!refreshPromise) {
-    refreshPromise = refreshAccessToken().finally(() => {
-      refreshPromise = null;
-    });
-  }
-
-  return refreshPromise;
-}
-
-axiosInstance.interceptors.response.use(
-  (response) => response,
-  async (error: AxiosError<{ code?: string}>) =>{
-
-    if(error.response){
-      console.error(
-        "API Error:",
-        error.response.status,
-        error.response.data
-      );
-    } else if(error.request){
-      console.error("No response recieved:", error.request);
-    } else {
-       console.error("Error setting request:",error.message);
+    if (sessionVersion !== tokenManager.getSessionVersion()) {
+      throw new Error("Authentication session has ended");
     }
 
-    const originalRequest =error.config;
+    const payload = response.data;
+    const newAccessToken =
+      typeof payload === "object" &&
+      payload !== null &&
+      "accessToken" in payload
+        ? payload.accessToken
+        : undefined;
 
-    if(error.response?.status !== 401 || !originalRequest || originalRequest._retry ||
-      error.response.data?.code !== "ACCESS_TOKEN_EXPIRED"
-    ){
-      return Promise.reject(error);
+    if (typeof newAccessToken !== "string" || !newAccessToken.trim()) {
+      throw new Error("Refresh response did not contain a valid accessToken");
     }
-    originalRequest._retry=true;
 
-    try{
-      const newAccessToken = await restoreSession();
+    tokenManager.setAccessToken(newAccessToken);
 
-      originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+    return newAccessToken;
+  }
 
-      return axiosInstance(originalRequest);
-    } catch(refreshError){
-      tokenManager.clearTokens();
+  function restoreSession(): Promise<string> {
+    const sessionVersion = tokenManager.getSessionVersion();
 
-      if(!isRedirecting){
-        isRedirecting =true;
-        window.location.href = "/login";
+    if (!refreshPromise || refreshPromise.sessionVersion !== sessionVersion) {
+      const promise = refreshAccessToken(sessionVersion).finally(() => {
+        if (refreshPromise?.promise === promise) {
+          refreshPromise = null;
+        }
+      });
+      refreshPromise = { sessionVersion, promise };
+    }
+
+    return refreshPromise.promise;
+  }
+
+  const attachAuthInterceptors = (instance: AxiosInstance) => {
+    instance.interceptors.request.use((config) => {
+      const accessToken = tokenManager.getAccessToken();
+      config._sessionVersion = tokenManager.getSessionVersion();
+
+      if (accessToken) {
+        config.headers.Authorization = `Bearer ${accessToken}`;
       }
-      return Promise.reject(refreshError);
-    }
-  }
+
+      return config;
+    });
+
+    instance.interceptors.response.use(
+      (response) => response,
+      async (error: AxiosError<{ code?: string }>) => {
+        if (import.meta.env.DEV) {
+          console.error("API request failed", {
+            status: error.response?.status,
+            url: error.config?.url,
+            method: error.config?.method,
+            message: error.message,
+          });
+        }
+
+        const originalRequest = error.config;
+
+        if (
+          error.response?.status !== 401 ||
+          !originalRequest ||
+          originalRequest._retry ||
+          originalRequest._sessionVersion !==
+            tokenManager.getSessionVersion() ||
+          error.response.data?.code !== "ACCESS_TOKEN_EXPIRED"
+        ) {
+          return Promise.reject(error);
+        }
+
+        originalRequest._retry = true;
+        const sessionVersion = tokenManager.getSessionVersion();
+
+        try {
+          const newAccessToken = await restoreSession();
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+          return instance(originalRequest);
+        } catch (refreshError) {
+          if (sessionVersion === tokenManager.getSessionVersion()) {
+            tokenManager.clearTokens();
+
+            if (!isRedirecting) {
+              isRedirecting = true;
+              window.location.href = "/login";
+            }
+          }
+
+          return Promise.reject(refreshError);
+        }
+      },
+    );
+  };
+
+  [axiosInstance, accountInstance, transactionInstance].forEach(
+    attachAuthInterceptors,
+  );
+
+  return {
+    accountInstance,
+    axiosInstance,
+    restoreSession,
+    transactionInstance,
+  };
+}
+const api = createApi(
+  import.meta.env.DEV ? "" : import.meta.env.VITE_API_BASE_URL,
 );
 
-export default axiosInstance;
+export default api;

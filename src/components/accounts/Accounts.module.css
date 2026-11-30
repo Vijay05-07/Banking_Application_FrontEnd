@@ -1,0 +1,394 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.header h1,
+.sectionHeading h2 {
+  color: #10264b;
+  margin: 0;
+}
+
+.header p,
+.sectionHeading p {
+  color: #718096;
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  color: white;
+  background: #2455a6;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton:hover {
+  background: #1b4388;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.summaryCard,
+.detailsCard,
+.transactionsCard {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.summaryIcon,
+.accountIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #2455a6;
+  background: #edf3ff;
+}
+
+.summaryCard p {
+  color: #718096;
+  font-size: 14px;
+  margin: 17px 0 7px;
+}
+
+.summaryCard h2 {
+  color: #10264b;
+  font-size: 25px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.summaryCard .balanceValue {
+  font-size: 19px;
+  margin-top: 5px;
+}
+
+.summaryCard span {
+  display: block;
+  color: #8a96a8;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sectionHeading h2 {
+  font-size: 19px;
+}
+
+.sectionHeading > span {
+  color: #718096;
+  font-size: 13px;
+}
+
+.accountGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.accountCard {
+  width: 100%;
+  min-width: 0;
+  padding: 21px;
+  text-align: left;
+  border: 1px solid #e3e9f2;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  color: inherit;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.accountCard:hover {
+  border-color: #9bb5e4;
+  box-shadow: 0 5px 18px rgb(16 38 75 / 7%);
+}
+
+.selectedAccountCard {
+  border: 2px solid #2455a6;
+  padding: 20px;
+  background: #f8faff;
+}
+
+.accountCard:focus-visible,
+.primaryButton:focus-visible,
+.pagination button:focus-visible,
+.textButton:focus-visible {
+  outline: 3px solid #91b5f4;
+  outline-offset: 3px;
+}
+
+.accountCardTop,
+.accountCardBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selectedIcon {
+  color: #2455a6;
+}
+
+.cardArrow {
+  color: #91a0b5;
+}
+
+.accountType {
+  color: #10264b;
+  font-weight: 700;
+  font-size: 16px;
+  margin: 19px 0 7px;
+}
+
+.accountNumber {
+  color: #8491a5;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin: 0 0 24px;
+}
+
+.accountCardBottom span {
+  color: #7d899c;
+  font-size: 12px;
+}
+
+.accountCardBottom h3 {
+  color: #10264b;
+  font-size: 20px;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.selectedSection {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.5fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.detailsCard .sectionHeading,
+.transactionsCard .sectionHeading {
+  margin-bottom: 20px;
+}
+
+.detailRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f5;
+  color: #718096;
+}
+
+.detailRow:last-child {
+  border-bottom: 0;
+}
+
+.detailRow div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.detailRow span {
+  font-size: 12px;
+}
+
+.detailRow strong {
+  color: #10264b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.transactionList {
+  display: grid;
+}
+
+.transactionRow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.transactionRow:last-child {
+  border-bottom: 0;
+}
+
+.transactionIcon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.creditIcon {
+  color: #16845b;
+  background: #e8f7f0;
+}
+
+.debitIcon {
+  color: #c14c4c;
+  background: #fff0f0;
+}
+
+.transactionInfo {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.transactionInfo strong {
+  color: #243650;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.transactionInfo span {
+  color: #8995a7;
+  font-size: 11px;
+}
+
+.transactionStatus {
+  text-transform: capitalize;
+}
+
+.creditAmount,
+.debitAmount {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.creditAmount {
+  color: #16845b;
+}
+
+.debitAmount {
+  color: #c14c4c;
+}
+
+.message {
+  color: #718096;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #2455a6;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.pagination button {
+  border: 1px solid #dce4ef;
+  border-radius: 7px;
+  background: #fff;
+  color: #2455a6;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: #718096;
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .accountGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .selectedSection {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .summaryGrid,
+  .accountGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryCard,
+  .detailsCard,
+  .transactionsCard {
+    padding: 17px;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+  }
+
+  .transactionRow {
+    gap: 9px;
+  }
+
+  .creditAmount,
+  .debitAmount {
+    font-size: 12px;
+  }
+
+  .pagination {
+    justify-content: space-between;
+    gap: 8px;
+  }
+}

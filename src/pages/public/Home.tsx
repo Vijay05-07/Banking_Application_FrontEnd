@@ -108,8 +108,7 @@ const securityFeatures = [
   {
     icon: Bell,
     title: "Activity notifications",
-    description:
-      "Stay aware of important account and transaction updates.",
+    description: "Stay aware of important account and transaction updates.",
   },
 ];
 
@@ -145,7 +144,6 @@ function Home() {
         <Navbar />
 
         <main>
-          {/* HERO */}
           <section className={styles.hero} id="home">
             <div className={styles.heroContainer}>
               <motion.div
@@ -166,10 +164,7 @@ function Home() {
                   <span>with your life.</span>
                 </motion.h1>
 
-                <motion.p
-                  className={styles.heroDescription}
-                  variants={fadeUp}
-                >
+                <motion.p className={styles.heroDescription} variants={fadeUp}>
                   A simpler way to stay connected to your money. View your
                   accounts, manage transfers and keep track of your financial
                   activity through one convenient digital banking experience.
@@ -198,7 +193,6 @@ function Home() {
                 </motion.div>
               </motion.div>
 
-              {/* Product preview: illustrative data only */}
               <motion.div
                 className={styles.heroVisual}
                 initial={{ opacity: 0, y: 24 }}
@@ -393,7 +387,6 @@ function Home() {
             </div>
           </section>
 
-          {/* SERVICES */}
           <section
             className={styles.servicesSection}
             id="services"
@@ -452,7 +445,6 @@ function Home() {
             </div>
           </section>
 
-          {/* WHY ORVEXABANK */}
           <section className={styles.whySection} id="about">
             <div className={styles.whyContainer}>
               <motion.div
@@ -562,7 +554,6 @@ function Home() {
             </div>
           </section>
 
-          {/* SECURITY */}
           <section
             className={styles.securitySection}
             aria-labelledby="security-heading"
@@ -618,13 +609,12 @@ function Home() {
               </motion.div>
 
               <p className={styles.securityNote}>
-                Security features depend on the services and controls enabled
-                in your account.
+                Security features depend on the services and controls enabled in
+                your account.
               </p>
             </div>
           </section>
 
-          {/* FINAL CTA */}
           <section className={styles.ctaSection}>
             <div className={styles.ctaGlow} aria-hidden="true" />
             <motion.div
@@ -645,8 +635,8 @@ function Home() {
               </motion.h2>
 
               <motion.p variants={fadeUp}>
-                Get started with OrvexaBank and explore a more convenient way
-                to manage your finances.
+                Get started with OrvexaBank and explore a more convenient way to
+                manage your finances.
               </motion.p>
 
               <motion.div variants={fadeUp}>

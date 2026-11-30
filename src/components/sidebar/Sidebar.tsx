@@ -1,160 +1,158 @@
-
-import { NavLink,useNavigate } from "react-router-dom";
-
+import { NavLink, useNavigate } from "react-router-dom";
 
 import {
-    LayoutDashboard,
-    Wallet,
-    ArrowLeftRight,
-    Send,
-    Bell,
-    UserRound,
-    Settings,
-    Landmark,
-    LogOut,
-    X,
+  LayoutDashboard,
+  Wallet,
+  ArrowLeftRight,
+  Send,
+  Bell,
+  UserRound,
+  Settings,
+  Landmark,
+  LogOut,
+  X,
 } from "lucide-react";
 
 import styles from "./Sidebar.module.css";
 import { authService } from "../../services/authservice";
+import { useDispatch } from "react-redux";
+import { logout } from "../../store/authSlice";
+import type { AppDispatch } from "../../store/store";
 
 type SidebarProps = {
-    isOpen: boolean;
-    onClose: () => void;
+  isOpen: boolean;
+  onClose: () => void;
 };
 
 const navigationItems = [
-    {
-        name: "Dashboard",
-        path: "/dashboard",
-        icon: LayoutDashboard,
-    },
-    {
-        name: "Transactions",
-        path: "/transactions",
-        icon: ArrowLeftRight,
-    },
-    {
-        name: "Accounts",
-        path: "/accounts",
-        icon: Wallet,
-    },
-    {
-        name: "Transfers",
-        path: "/transfers",
-        icon: Send,
-    },
-    {
-        name: "Notifications",
-        path: "/notifications",
-        icon: Bell,
-    },
-    {
-        name: "My Profile",
-        path: "/profile",
-        icon: UserRound,
-    },
+  {
+    name: "Dashboard",
+    path: "/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    name: "Transactions",
+    path: "/transactions",
+    icon: ArrowLeftRight,
+  },
+  {
+    name: "Accounts",
+    path: "/accounts",
+    icon: Wallet,
+  },
+  {
+    name: "Transfers",
+    path: "/transfers",
+    icon: Send,
+  },
+  {
+    name: "Notifications",
+    path: "/notifications",
+    icon: Bell,
+  },
+  {
+    name: "My Profile",
+    path: "/profile",
+    icon: UserRound,
+  },
 ];
 
 const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
-    const navigate = useNavigate();
-      async function handleLogout() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch<AppDispatch>();
+
+  async function handleLogout() {
     try {
-        await authService.logout();
+      await authService.logout();
     } catch (error) {
-        console.error("Logout failed:", error);
+      console.error("Logout failed:", error);
+    } finally {
+      dispatch(logout());
+      navigate("/login", { replace: true });
     }
-    finally{
-         navigate("/login", { replace: true });
-    }
-}
-    return (
-        <aside
-            id="dashboard-sidebar"
-            className={`${styles.dashboardSidebar} ${
-                isOpen ? styles.dashboardSidebarOpen : ""
-            }`}
-            aria-label="Customer navigation"
+  }
+  return (
+    <aside
+      id="dashboard-sidebar"
+      className={`${styles.dashboardSidebar} ${
+        isOpen ? styles.dashboardSidebarOpen : ""
+      }`}
+      aria-label="Customer navigation"
+    >
+      <div className={styles.sidebarBrand}>
+        <div className={styles.brandIcon}>
+          <Landmark size={23} />
+        </div>
+
+        <span>NovaBank</span>
+
+        <button
+          type="button"
+          className={styles.closeButton}
+          onClick={onClose}
+          aria-label="Close navigation"
         >
-            {/* Brand */}
-            <div className={styles.sidebarBrand}>
-                <div className={styles.brandIcon}>
-                    <Landmark size={23} />
-                </div>
+          <X size={21} />
+        </button>
+      </div>
 
-                <span>NovaBank</span>
+      <nav className={styles.sidebarNavigation}>
+        <p className={styles.sidebarLabel}>MENU</p>
 
-                <button
-                    type="button"
-                    className={styles.closeButton}
-                    onClick={onClose}
-                    aria-label="Close navigation"
-                >
-                    <X size={21} />
-                </button>
-            </div>
+        {navigationItems.map((item) => {
+          const Icon = item.icon;
 
-            {/* Navigation */}
-            <nav className={styles.sidebarNavigation}>
-                <p className={styles.sidebarLabel}>MENU</p>
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === "/dashboard"}
+              className={({ isActive }) =>
+                `${styles.sidebarNavLink} ${
+                  isActive ? styles.sidebarNavLinkActive : ""
+                }`
+              }
+              onClick={onClose}
+              title={item.name}
+            >
+              <Icon size={19} />
+              <span>{item.name}</span>
+            </NavLink>
+          );
+        })}
+      </nav>
 
-                {navigationItems.map((item) => {
-                    const Icon = item.icon;
+      <div className={styles.sidebarBottom}>
+        <NavLink
+          to="/settings"
+          className={({ isActive }) =>
+            `${styles.sidebarNavLink} ${
+              isActive ? styles.sidebarNavLinkActive : ""
+            }`
+          }
+          onClick={onClose}
+          title="Settings"
+        >
+          <Settings size={19} />
+          <span>Settings</span>
+        </NavLink>
 
-                    return (
-                        <NavLink
-                            key={item.path}
-                            to={item.path}
-                            end={item.path === "/dashboard"}
-                            className={({ isActive }) =>
-                                `${styles.sidebarNavLink} ${
-                                    isActive
-                                        ? styles.sidebarNavLinkActive
-                                        : ""
-                                }`
-                            }
-                                onClick={onClose}
-                                title={item.name}
-                        >
-                            <Icon size={19} />
-                            <span>{item.name}</span>
-                        </NavLink>
-                    );
-                })}
-            </nav>
+        <div className={styles.sidebarDivider} />
 
-            {/* Bottom Navigation */}
-            <div className={styles.sidebarBottom}>
-                <NavLink
-                    to="/settings"
-                    className={({ isActive }) =>
-                        `${styles.sidebarNavLink} ${
-                            isActive ? styles.sidebarNavLinkActive : ""
-                        }`
-                    }
-                    onClick={onClose}
-                    title="Settings"
-                >
-                    <Settings size={19} />
-                    <span>Settings</span>
-                </NavLink>
-
-                <div className={styles.sidebarDivider} />
-
-                <button
-                    type="button"
-                    className={styles.sidebarLogout}
-                    title="Logout"
-                    onClick={() => {
-                       handleLogout()
-                    }}
-                >
-                    <LogOut size={19} />
-                    <span>Logout</span>
-                </button>
-            </div>
-        </aside>
-    );
+        <button
+          type="button"
+          className={styles.sidebarLogout}
+          title="Logout"
+          onClick={() => {
+            handleLogout();
+          }}
+        >
+          <LogOut size={19} />
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+  );
 };
 
 export default Sidebar;
