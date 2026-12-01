@@ -19,7 +19,7 @@ const formatDate = (date: string) => {
 };
 
 const AccountDetails = ({ account }: AccountDetailsProps) => (
-  <section className={styles.detailsCard}>
+  <section id="account-details" className={styles.detailsCard}>
     <div className={styles.sectionHeading}>
       <div>
         <h2>Account Details</h2>

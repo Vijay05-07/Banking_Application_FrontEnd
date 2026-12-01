@@ -13,4 +13,23 @@ export const accountService = {
 
     return response.data;
   },
+
+  async createAccount(
+    accountType: string,
+    currency: string,
+  ): Promise<AccountResponse> {
+    const response = await accountInstance.post<AccountResponse>(
+      "/api/v1/accounts",
+      { accountType, currency },
+    );
+
+    return response.data;
+  },
+
+  async getAccountDetails(accountNumber: string): Promise<AccountResponse> {
+    const response = await accountInstance.get<AccountResponse>(
+      `/api/v1/accounts/by-number/${encodeURIComponent(accountNumber)}`,
+    );
+    return response.data;
+  },
 };

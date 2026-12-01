@@ -17,6 +17,9 @@ const Dashboard = lazy(() => import("./pages/customer/dashboard/Dashboard"));
 const AccountsPage = lazy(
   () => import("./pages/customer/accountsPage/AccountsPage"),
 );
+const AccountDetailsPage = lazy(
+  () => import("./pages/customer/accountsPage/AccountDetailsPage"),
+);
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -76,7 +79,9 @@ function App() {
             <Route
               path="/dashboard"
               element={
-                <Suspense fallback={<div role="status">Loading dashboard...</div>}>
+                <Suspense
+                  fallback={<div role="status">Loading dashboard...</div>}
+                >
                   <Dashboard />
                 </Suspense>
               }
@@ -84,8 +89,20 @@ function App() {
             <Route
               path="/accounts"
               element={
-                <Suspense fallback={<div role="status">Loading accounts...</div>}>
+                <Suspense
+                  fallback={<div role="status">Loading accounts...</div>}
+                >
                   <AccountsPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/accounts/:accountNumber"
+              element={
+                <Suspense
+                  fallback={<div role="status">Loading account details...</div>}
+                >
+                  <AccountDetailsPage />
                 </Suspense>
               }
             />

@@ -6,12 +6,14 @@ interface AccountListProps {
   accounts: AccountResponse[];
   selectedAccount: AccountResponse | null;
   onSelect: (account: AccountResponse) => void;
+  onViewDetails: (account: AccountResponse) => void;
 }
 
 const AccountList = ({
   accounts,
   selectedAccount,
   onSelect,
+  onViewDetails,
 }: AccountListProps) => {
   return (
     <section className={styles.section}>
@@ -30,6 +32,7 @@ const AccountList = ({
             account={account}
             selected={selectedAccount?.accountNumber === account.accountNumber}
             onSelect={onSelect}
+            onViewDetails={onViewDetails}
           />
         ))}
       </div>

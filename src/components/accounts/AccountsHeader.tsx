@@ -8,6 +8,7 @@ interface AccountsHeaderProps {
 const AccountsHeader = ({ onAddAccount }: AccountsHeaderProps) => (
   <header className={styles.header}>
     <div>
+      <span className={styles.headerEyebrow}>YOUR BANKING OVERVIEW</span>
       <h1>My Accounts</h1>
       <p>View and manage your banking accounts.</p>
     </div>

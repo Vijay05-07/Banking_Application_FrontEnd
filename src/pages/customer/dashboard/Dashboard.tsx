@@ -26,11 +26,28 @@ import {
 } from "recharts";
 
 import { Link } from "react-router-dom";
+import { motion, MotionConfig, type Variants } from "motion/react";
 import styles from "./Dashboard.module.css";
 import { useAccounts } from "../../../hooks/useAccounts";
 import type { AccountResponse } from "../../../types/AccountTypes";
 import { useEffect } from "react";
 import AccountsSection from "../../../components/dashboard/account/AccountsSection";
+
+const reveal: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
+const stagger: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
 
 const monthlyData = [
   { month: "Jun", income: 45000, expenses: 18000 },
@@ -155,8 +172,14 @@ const Dashboard = () => {
   });
 
   return (
-    <main className={styles.dashboard}>
-      <section className={styles.welcomeSection}>
+    <MotionConfig reducedMotion="user">
+      <main className={styles.dashboard}>
+      <motion.section
+        className={styles.welcomeSection}
+        variants={reveal}
+        initial="hidden"
+        animate="visible"
+      >
         <div>
           <p className={styles.welcomeLabel}>{greeting},</p>
           <h1>Welcome to NovaBank</h1>
@@ -169,15 +192,26 @@ const Dashboard = () => {
           <CalendarDays size={17} />
           <span>{formattedDate}</span>
         </div>
-      </section>
+      </motion.section>
 
-      <section className={styles.summaryGrid}>
+      <motion.section
+        className={styles.summaryGrid}
+        variants={stagger}
+        initial="hidden"
+        animate="visible"
+      >
         {summaryCards.map((item) => {
+          const Icon = item.icon;
+
           return (
-            <article className={styles.summaryCard} key={item.title}>
+            <motion.article
+              className={styles.summaryCard}
+              key={item.title}
+              variants={reveal}
+            >
               <div className={styles.summaryTop}>
                 <div className={`${styles.summaryIcon} ${styles[item.color]}`}>
-                  <Wallet size={21} />
+                  <Icon size={21} />
                 </div>
                 <button
                   className={styles.moreButton}
@@ -192,12 +226,18 @@ const Dashboard = () => {
               <p className={styles.summaryTitle}>{item.title}</p>
               <h2 className={styles.summaryAmount}>{item.amount}</h2>
               <p className={styles.summaryDescription}>{item.change}</p>
-            </article>
+            </motion.article>
           );
         })}
-      </section>
+      </motion.section>
 
-      <section className={styles.section}>
+      <motion.section
+        className={styles.section}
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+      >
         <div className={styles.sectionHeading}>
           <div>
             <h2>Quick Actions</h2>
@@ -229,10 +269,16 @@ const Dashboard = () => {
             );
           })}
         </div>
-      </section>
+      </motion.section>
 
-      <section className={styles.chartsGrid}>
-        <article className={styles.chartCard}>
+      <motion.section
+        className={styles.chartsGrid}
+        variants={stagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+      >
+        <motion.article className={styles.chartCard} variants={reveal}>
           <div className={styles.chartHeader}>
             <div>
               <h2>Income vs. Expenses</h2>
@@ -294,14 +340,14 @@ const Dashboard = () => {
                 <Bar
                   dataKey="income"
                   name="Income"
-                  fill="#3978e8"
+                  fill="#2455a6"
                   radius={[5, 5, 0, 0]}
                   maxBarSize={22}
                 />
                 <Bar
                   dataKey="expenses"
                   name="Expenses"
-                  fill="#f3a34b"
+                  fill="#e89436"
                   radius={[5, 5, 0, 0]}
                   maxBarSize={22}
                 />
@@ -310,9 +356,9 @@ const Dashboard = () => {
           </div>
 
           <p className={styles.sampleNote}>Sample chart data for UI preview</p>
-        </article>
+        </motion.article>
 
-        <article className={styles.chartCard}>
+        <motion.article className={styles.chartCard} variants={reveal}>
           <div className={styles.chartHeader}>
             <div>
               <h2>Balance Trend</h2>
@@ -351,10 +397,10 @@ const Dashboard = () => {
                     x2="0"
                     y2="1"
                   >
-                    <stop offset="0%" stopColor="#3978e8" stopOpacity={0.22} />
+                    <stop offset="0%" stopColor="#2455a6" stopOpacity={0.22} />
                     <stop
                       offset="100%"
-                      stopColor="#3978e8"
+                      stopColor="#2455a6"
                       stopOpacity={0.01}
                     />
                   </linearGradient>
@@ -390,7 +436,7 @@ const Dashboard = () => {
                 <Area
                   type="monotone"
                   dataKey="balance"
-                  stroke="#3978e8"
+                  stroke="#2455a6"
                   strokeWidth={2.5}
                   fill="url(#balanceGradient)"
                   activeDot={{ r: 5 }}
@@ -400,10 +446,16 @@ const Dashboard = () => {
           </div>
 
           <p className={styles.sampleNote}>Sample chart data for UI preview</p>
-        </article>
-      </section>
+        </motion.article>
+      </motion.section>
 
-      <section className={styles.bottomGrid}>
+      <motion.section
+        className={styles.bottomGrid}
+        variants={stagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+      >
         <AccountsSection
           accounts={accounts}
           loading={accountLoading}
@@ -411,7 +463,7 @@ const Dashboard = () => {
           onRetry={getMyAccounts}
         />
 
-        <article className={styles.transactionsCard}>
+        <motion.article className={styles.transactionsCard} variants={reveal}>
           <div className={styles.sectionCardHeader}>
             <div>
               <h2>Recent Transactions</h2>
@@ -438,10 +490,16 @@ const Dashboard = () => {
               View transaction history
             </Link>
           </div>
-        </article>
-      </section>
+        </motion.article>
+      </motion.section>
 
-      <section className={styles.securityBanner}>
+      <motion.section
+        className={styles.securityBanner}
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+      >
         <div className={styles.securityIcon}>
           <ShieldCheck size={25} />
         </div>
@@ -457,8 +515,9 @@ const Dashboard = () => {
         <Link to="/security" className={styles.securityLink}>
           Security settings <ArrowRight size={16} />
         </Link>
-      </section>
-    </main>
+      </motion.section>
+      </main>
+    </MotionConfig>
   );
 };
 

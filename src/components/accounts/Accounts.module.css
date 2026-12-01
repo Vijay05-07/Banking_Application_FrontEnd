@@ -1,39 +1,82 @@
 .header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 26px;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 28px 32px;
+  border: 1px solid #244c86;
+  border-radius: 18px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 100% 0, rgb(91 145 228 / 38%), transparent 48%),
+    linear-gradient(135deg, #173b70 0%, #10264b 58%, #0c1e3c 100%);
+  box-shadow: 0 14px 34px rgb(16 38 75 / 14%);
+}
+
+.headerEyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #bcd2f3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
 }
 
 .header h1,
 .sectionHeading h2 {
-  color: #10264b;
   margin: 0;
 }
 
-.header p,
-.sectionHeading p {
-  color: #718096;
+.header h1 {
+  color: #fff;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.8px;
+}
+
+.sectionHeading h2 {
+  color: #1c2a40;
+}
+
+.header p {
+  color: #d3e2fa;
   margin: 7px 0 0;
   font-size: 14px;
+}
+
+.sectionHeading p {
+  color: #8b96a8;
+  margin: 6px 0 0;
+  font-size: 13px;
 }
 
 .primaryButton {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 16px;
-  color: white;
-  background: #2455a6;
+  min-height: 44px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 10px;
+  padding: 11px 17px;
+  color: #10264b;
+  background: #fff;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 8px 18px rgb(5 22 48 / 18%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
 }
 
 .primaryButton:hover {
-  background: #1b4388;
+  transform: translateY(-2px);
+  background: #f0f5ff;
+  box-shadow: 0 11px 22px rgb(5 22 48 / 24%);
 }
 
 .summaryGrid {
@@ -47,9 +90,36 @@
 .detailsCard,
 .transactionsCard {
   background: #fff;
-  border: 1px solid #e8edf4;
-  border-radius: 12px;
+  border: 1px solid #e4eaf3;
+  border-radius: 16px;
   padding: 22px;
+  box-shadow: 0 8px 24px rgb(16 38 75 / 4%);
+}
+
+.summaryCard {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.summaryCard::before {
+  position: absolute;
+  top: 0;
+  right: 22px;
+  left: 22px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #2455a6, #72a8f4);
+  content: "";
+}
+
+.summaryCard:hover {
+  transform: translateY(-3px);
+  border-color: #c9d9f5;
+  box-shadow: 0 16px 34px rgb(16 38 75 / 8%);
 }
 
 .summaryIcon,
@@ -112,41 +182,56 @@
 .accountGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .accountCard {
-  width: 100%;
+  display: flex;
   min-width: 0;
-  padding: 21px;
-  text-align: left;
-  border: 1px solid #e3e9f2;
-  border-radius: 12px;
-  background: #fff;
-  cursor: pointer;
-  color: inherit;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #e4eaf3;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #fff 42%, #f8faff 100%);
+  box-shadow: 0 8px 24px rgb(16 38 75 / 5%);
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .accountCard:hover {
-  border-color: #9bb5e4;
-  box-shadow: 0 5px 18px rgb(16 38 75 / 7%);
+  transform: translateY(-4px);
+  border-color: #c9d9f5;
+  box-shadow: 0 17px 36px rgb(16 38 75 / 10%);
 }
 
-.selectedAccountCard {
-  border: 2px solid #2455a6;
-  padding: 20px;
-  background: #f8faff;
+.accountSelectButton {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 21px 21px 16px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  font: inherit;
 }
 
-.accountCard:focus-visible,
+.accountSelectButton:focus-visible,
+.viewDetailsButton:focus-visible,
 .primaryButton:focus-visible,
 .pagination button:focus-visible,
 .textButton:focus-visible {
-  outline: 3px solid #91b5f4;
-  outline-offset: 3px;
+  outline: 3px solid #72a8f4;
+  outline-offset: -3px;
+}
+
+.selectedAccountCard {
+  border-color: #3769ba;
+  box-shadow: 0 0 0 3px rgb(55 105 186 / 12%), 0 12px 28px rgb(16 38 75 / 8%);
 }
 
 .accountCardTop,
@@ -165,29 +250,74 @@
 }
 
 .accountType {
+  display: block;
   color: #10264b;
   font-weight: 700;
   font-size: 16px;
   margin: 19px 0 7px;
+  font-family: "Manrope", "DM Sans", sans-serif;
 }
 
 .accountNumber {
+  display: block;
   color: #8491a5;
   font-size: 13px;
   letter-spacing: 1px;
   margin: 0 0 24px;
 }
 
-.accountCardBottom span {
+.accountCardBottom {
+  padding-top: 15px;
+  border-top: 1px solid #edf1f7;
+}
+
+.balanceLabel {
+  display: block;
   color: #7d899c;
   font-size: 12px;
 }
 
-.accountCardBottom h3 {
+.accountCardBottom strong {
+  display: block;
   color: #10264b;
   font-size: 20px;
-  margin: 6px 0 0;
+  margin-top: 6px;
   overflow-wrap: anywhere;
+}
+
+.viewDetailsButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 13px 21px;
+  border: 0;
+  border-top: 1px solid #edf1f7;
+  color: #2455a6;
+  background: rgb(237 243 255 / 48%);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.viewDetailsButton:hover {
+  color: #10336f;
+  background: #edf3ff;
+}
+
+.viewDetailsButton svg {
+  transition: transform 180ms ease;
+}
+
+.viewDetailsButton:hover svg {
+  transform: translateX(3px);
 }
 
 .selectedSection {
@@ -361,11 +491,29 @@
   .header {
     align-items: flex-start;
     flex-direction: column;
+    padding: 23px;
   }
 
   .summaryGrid,
   .accountGrid {
     grid-template-columns: 1fr;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .summaryCard,
+    .accountCard,
+    .primaryButton,
+    .viewDetailsButton,
+    .viewDetailsButton svg {
+      transition: none;
+    }
+
+    .summaryCard:hover,
+    .accountCard:hover,
+    .primaryButton:hover,
+    .viewDetailsButton:hover svg {
+      transform: none;
+    }
   }
 
   .summaryCard,
