@@ -1,0 +1,108 @@
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeletonItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+}
+
+.skeletonIcon,
+.skeletonTitle,
+.skeletonMessage,
+.skeletonDate,
+.skeletonAction {
+  background: linear-gradient(
+    90deg,
+    #edf1f7 25%,
+    #f7f9fc 50%,
+    #edf1f7 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 8px;
+}
+
+.skeletonIcon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.skeletonContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.skeletonTitle {
+  width: 35%;
+  height: 16px;
+}
+
+.skeletonMessage {
+  width: 75%;
+  height: 13px;
+}
+
+.skeletonDate {
+  width: 22%;
+  height: 11px;
+}
+
+.skeletonAction {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .skeletonItem {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .skeletonTitle {
+    width: 55%;
+  }
+
+  .skeletonMessage {
+    width: 90%;
+  }
+
+  .skeletonDate {
+    width: 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonIcon,
+  .skeletonTitle,
+  .skeletonMessage,
+  .skeletonDate,
+  .skeletonAction {
+    animation: none;
+  }
+}

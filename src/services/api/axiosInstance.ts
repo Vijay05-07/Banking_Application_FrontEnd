@@ -45,6 +45,15 @@ function createApi(baseURL: string | undefined) {
     },
   });
 
+  const notificationInstance = axios.create({
+    baseURL,
+    withCredentials: true,
+    timeout: requestTimeout,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
   let refreshPromise: {
     sessionVersion: number;
     promise: Promise<string>;
@@ -91,6 +100,15 @@ function createApi(baseURL: string | undefined) {
     return refreshPromise.promise;
   }
 
+  const isPublicAuthRequest = (url: string | undefined) => {
+    const path = url?.split("?")[0];
+    return (
+      path === "/auth/login" ||
+      path === "/auth/logout" ||
+      path === "/auth/public/register"
+    );
+  };
+
   const attachAuthInterceptors = (instance: AxiosInstance) => {
     instance.interceptors.request.use((config) => {
       const accessToken = tokenManager.getAccessToken();
@@ -105,7 +123,7 @@ function createApi(baseURL: string | undefined) {
 
     instance.interceptors.response.use(
       (response) => response,
-      async (error: AxiosError<{ code?: string }>) => {
+      async (error: AxiosError) => {
         if (import.meta.env.DEV) {
           console.error("API request failed", {
             status: error.response?.status,
@@ -123,7 +141,8 @@ function createApi(baseURL: string | undefined) {
           originalRequest._retry ||
           originalRequest._sessionVersion !==
             tokenManager.getSessionVersion() ||
-          error.response.data?.code !== "ACCESS_TOKEN_EXPIRED"
+          !tokenManager.getAccessToken() ||
+          isPublicAuthRequest(originalRequest.url)
         ) {
           return Promise.reject(error);
         }
@@ -151,7 +170,7 @@ function createApi(baseURL: string | undefined) {
     );
   };
 
-  [axiosInstance, accountInstance, transactionInstance].forEach(
+  [axiosInstance, accountInstance, transactionInstance, notificationInstance].forEach(
     attachAuthInterceptors,
   );
 
@@ -160,6 +179,7 @@ function createApi(baseURL: string | undefined) {
     axiosInstance,
     restoreSession,
     transactionInstance,
+    notificationInstance,
   };
 }
 const api = createApi(

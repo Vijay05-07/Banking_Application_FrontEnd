@@ -1,0 +1,95 @@
+.notificationPage {
+  width: 100%;
+  padding: 28px;
+  min-height: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  color: #b42318;
+  background: #fff5f4;
+  border: 1px solid #fecdca;
+  border-radius: 10px;
+}
+
+.error p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.error button {
+  padding: 8px 14px;
+  color: #ffffff;
+  background: #b42318;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.error button:hover {
+  background: #912018;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px;
+}
+
+.pagination button {
+  padding: 9px 16px;
+  color: #2455a6;
+  background: #ffffff;
+  border: 1px solid #d7e2f2;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  color: #ffffff;
+  background: #2455a6;
+  border-color: #2455a6;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .notificationPage {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notificationPage {
+    padding: 14px;
+  }
+
+  .pagination {
+    gap: 12px;
+  }
+}
