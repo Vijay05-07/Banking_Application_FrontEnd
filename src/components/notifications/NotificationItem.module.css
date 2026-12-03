@@ -42,6 +42,16 @@
   min-width: 0;
 }
 
+.clickableContent {
+  cursor: pointer;
+}
+
+.clickableContent:focus-visible {
+  border-radius: 4px;
+  outline: 3px solid #72a8f4;
+  outline-offset: 3px;
+}
+
 .heading {
   display: flex;
   align-items: center;

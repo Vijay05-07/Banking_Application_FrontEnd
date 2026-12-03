@@ -6,6 +6,7 @@ import styles from "./NotificationItem.module.css";
 interface NotificationItemProps {
   notification: NotificationResponse;
   onMarkAsRead: (id: number) => void;
+  onNotificationClick: (notification: NotificationResponse) => void;
 }
 
 const formatDate = (date: string) => {
@@ -20,6 +21,7 @@ const formatDate = (date: string) => {
 
 const NotificationItem = ({
   notification,
+  onNotificationClick,
   onMarkAsRead,
 }: NotificationItemProps) => {
   return (
@@ -32,7 +34,19 @@ const NotificationItem = ({
         <Bell size={20} aria-hidden="true" />
       </div>
 
-      <div className={styles.content}>
+      <div
+        className={`${styles.content} ${styles.clickableContent}`}
+        role="button"
+        tabIndex={0}
+        onClick={() => onNotificationClick(notification)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onNotificationClick(notification);
+          }
+        }}
+        aria-label={`View notification: ${notification.title}`}
+      >
         <div className={styles.heading}>
           <h3>{notification.title}</h3>
           {!notification.read && (

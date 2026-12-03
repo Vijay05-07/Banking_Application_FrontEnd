@@ -1,0 +1,156 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.modal {
+  width: min(100%, 560px);
+  max-height: min(80vh, 720px);
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.24);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #2455a6;
+}
+
+.headerTitle h2 {
+  margin: 0;
+  color: #10264b;
+  font-size: 18px;
+}
+
+.closeButton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #64748b;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  color: #10264b;
+  background: #f1f5f9;
+}
+
+.body {
+  padding: 22px;
+}
+
+.type {
+  display: inline-block;
+  padding: 5px 10px;
+  color: #2455a6;
+  background: #edf3ff;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.body h3 {
+  margin: 16px 0 8px;
+  color: #10264b;
+  font-size: 20px;
+}
+
+.message {
+  margin: 0;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 22px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.metadata time {
+  color: #10264b;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #2455a6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 22px;
+  border-top: 1px solid #e8edf5;
+}
+
+.footer button {
+  padding: 9px 16px;
+  color: #ffffff;
+  background: #2455a6;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footer button:hover {
+  background: #1c4385;
+}
+
+.closeButton:focus-visible,
+.footer button:focus-visible {
+  outline: 3px solid #72a8f4;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .header,
+  .body {
+    padding: 16px;
+  }
+
+  .footer {
+    padding: 12px 16px;
+  }
+}

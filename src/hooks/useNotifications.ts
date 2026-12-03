@@ -2,9 +2,12 @@ import { useState, useEffect, useCallback } from "react";
 
 import { notificationService } from "../services/notificationService";
 
-import type { NotificationResponse } from "../types/NotificationTypes";
+import type {
+  NotificationFilter,
+  NotificationResponse,
+} from "../types/NotificationTypes";
 
-export const useNotifications = () => {
+export const useNotifications = (filter: NotificationFilter = "ALL") => {
   const [notifications, setNotifications] = useState<NotificationResponse[]>(
     [],
   );
@@ -41,6 +44,7 @@ export const useNotifications = () => {
           page,
           size: 10,
           query: search.trim() || undefined,
+          filter,
           sortBy: "createdAt",
           direction: "desc",
         });
@@ -68,7 +72,7 @@ export const useNotifications = () => {
     return () => {
       active = false;
     };
-  }, [page, refreshVersion, search]);
+  }, [filter, page, refreshVersion, search]);
 
   useEffect(() => {
     let active = true;

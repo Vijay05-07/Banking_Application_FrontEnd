@@ -27,6 +27,7 @@ export interface UnreadCountResponse {
 
 export interface NotificationQueryParams {
   query?: string;
+  filter?: NotificationFilter;
   page?: number;
   size?: number;
   sortBy?: string;

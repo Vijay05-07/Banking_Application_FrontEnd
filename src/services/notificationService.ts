@@ -2,6 +2,7 @@
 import api from "./api/axiosInstance";
 
 import type {
+  NotificationPageMetadata,
   NotificationPageResponse,
   NotificationResponse,
   NotificationQueryParams,
@@ -9,41 +10,55 @@ import type {
 
 const { notificationInstance } = api;
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
 const isNotificationResponse = (
   value: unknown
 ): value is NotificationResponse => {
-  if (typeof value !== "object" || value === null) return false;
+  if (!isRecord(value)) return false;
 
-  const notification = value as Record<string, unknown>;
   return (
-    typeof notification.id === "number" &&
-    typeof notification.notificationType === "string" &&
-    typeof notification.title === "string" &&
-    typeof notification.message === "string" &&
-    typeof notification.createdAt === "string" &&
-    (typeof notification.recipientEmail === "string" ||
-      notification.recipientEmail === null) &&
-    typeof notification.read === "boolean"
+    typeof value.id === "number" &&
+    typeof value.notificationType === "string" &&
+    typeof value.title === "string" &&
+    typeof value.message === "string" &&
+    typeof value.createdAt === "string" &&
+    (typeof value.recipientEmail === "string" ||
+      value.recipientEmail === null) &&
+    typeof value.read === "boolean"
   );
 };
 
-const isNotificationPageResponse = (
+const isNotificationPageMetadata = (
   value: unknown
-): value is NotificationPageResponse => {
-  if (typeof value !== "object" || value === null) return false;
+): value is NotificationPageMetadata =>
+  isRecord(value) &&
+  typeof value.size === "number" &&
+  typeof value.number === "number" &&
+  typeof value.totalElements === "number" &&
+  typeof value.totalPages === "number";
 
-  const page = value as Record<string, unknown>;
-  if (typeof page.page !== "object" || page.page === null) return false;
+const normalizeNotificationPage = (
+  value: unknown
+): NotificationPageResponse | null => {
+  if (!isRecord(value) || !Array.isArray(value.content)) return null;
 
-  const pagination = page.page as Record<string, unknown>;
-  return (
-    Array.isArray(page.content) &&
-    page.content.every(isNotificationResponse) &&
-    typeof pagination.size === "number" &&
-    typeof pagination.number === "number" &&
-    typeof pagination.totalElements === "number" &&
-    typeof pagination.totalPages === "number"
-  );
+  const content = value.content.filter(isNotificationResponse);
+  if (content.length !== value.content.length) return null;
+
+  const metadata = isRecord(value.page) ? value.page : value;
+  if (!isNotificationPageMetadata(metadata)) return null;
+
+  return {
+    content,
+    page: {
+      size: metadata.size,
+      number: metadata.number,
+      totalElements: metadata.totalElements,
+      totalPages: metadata.totalPages,
+    },
+  };
 };
 
 export const notificationService = {
@@ -63,13 +78,14 @@ export const notificationService = {
       }
     );
 
-    if (!isNotificationPageResponse(response.data)) {
+    const page = normalizeNotificationPage(response.data);
+    if (!page) {
       throw new Error(
         "Notifications API returned an invalid paginated response."
       );
     }
 
-    return response.data;
+    return page;
   },
 
   async getNotificationById(

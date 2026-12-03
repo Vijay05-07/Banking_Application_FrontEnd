@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+
+import { useState } from "react";
 
 import NotificationHeader from "../../../components/notifications/NotificationHeader";
 import NotificationSummary from "../../../components/notifications/NotificationSummary";
@@ -6,12 +7,21 @@ import NotificationFilters, {
   type NotificationFilterType,
 } from "../../../components/notifications/NotificationFilters";
 import NotificationList from "../../../components/notifications/NotificationList";
+import NotificationDetailsModal from "../../../components/notifications/NotificationDetailsModal";
 
 import { useNotifications } from "../../../hooks/useNotifications";
+
+import type { NotificationResponse } from "../../../types/NotificationTypes";
 
 import styles from "./NotificationPage.module.css";
 
 const NotificationPage = () => {
+  const [activeFilter, setActiveFilter] =
+    useState<NotificationFilterType>("ALL");
+
+  const [selectedNotification, setSelectedNotification] =
+    useState<NotificationResponse | null>(null);
+
   const {
     notifications,
     unreadCount,
@@ -26,24 +36,25 @@ const NotificationPage = () => {
     markAsRead,
     markAllAsRead,
     refreshNotifications,
-  } = useNotifications();
+  } = useNotifications(activeFilter);
 
-  const [activeFilter, setActiveFilter] =
-    useState<NotificationFilterType>("ALL");
+  const handleFilterChange = (filter: NotificationFilterType) => {
+    setActiveFilter(filter);
+    setPage(0);
+  };
 
-  const filteredNotifications = useMemo(() => {
-    return notifications.filter((notification) => {
-      if (activeFilter === "UNREAD") {
-        return !notification.read;
-      }
-
-      if (activeFilter === "READ") {
-        return notification.read;
-      }
-
-      return true;
+  const handleNotificationClick = (
+    notification: NotificationResponse
+  ) => {
+    setSelectedNotification({
+      ...notification,
+      read: true,
     });
-  }, [notifications, activeFilter]);
+
+    if (!notification.read) {
+      markAsRead(notification.id);
+    }
+  };
 
   return (
     <main className={styles.notificationPage}>
@@ -59,7 +70,7 @@ const NotificationPage = () => {
 
       <NotificationFilters
         activeFilter={activeFilter}
-        onFilterChange={setActiveFilter}
+        onFilterChange={handleFilterChange}
         search={search}
         onSearchChange={setSearch}
       />
@@ -76,9 +87,10 @@ const NotificationPage = () => {
 
       <section className={styles.content}>
         <NotificationList
-          notifications={filteredNotifications}
+          notifications={notifications}
           loading={loading}
           onMarkAsRead={markAsRead}
+          onNotificationClick={handleNotificationClick}
           activeFilter={activeFilter}
           hasSearch={!!search}
         />
@@ -107,6 +119,13 @@ const NotificationPage = () => {
           </div>
         )}
       </section>
+
+      {selectedNotification && (
+        <NotificationDetailsModal
+          notification={selectedNotification}
+          onClose={() => setSelectedNotification(null)}
+        />
+      )}
     </main>
   );
 };
