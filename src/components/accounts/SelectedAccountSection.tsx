@@ -1,18 +1,14 @@
 import type { AccountResponse } from "../../types/AccountTypes";
-import type { Transaction } from "../../types/TransactionType";
+import type { recentTransactionResponse } from "../../types/TransactionType";
 import AccountDetails from "./AccountDetails";
 import RecentTransactions from "./RecentTransactions";
 import styles from "./Accounts.module.css";
 
 interface SelectedAccountSectionProps {
   account: AccountResponse;
-  transactions: Transaction[];
+  transactions: recentTransactionResponse;
   loading: boolean;
   error: string | null;
-  page: number;
-  totalPages: number;
-  totalElements: number;
-  onPageChange: (page: number) => void;
   onRetry: () => void;
 }
 
@@ -21,10 +17,6 @@ const SelectedAccountSection = ({
   transactions,
   loading,
   error,
-  page,
-  totalPages,
-  totalElements,
-  onPageChange,
   onRetry,
 }: SelectedAccountSectionProps) => (
   <section className={styles.selectedSection}>
@@ -34,10 +26,6 @@ const SelectedAccountSection = ({
       transactions={transactions}
       loading={loading}
       error={error}
-      page={page}
-      totalPages={totalPages}
-      totalElements={totalElements}
-      onPageChange={onPageChange}
       onRetry={onRetry}
     />
   </section>

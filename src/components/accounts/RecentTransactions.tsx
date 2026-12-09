@@ -1,15 +1,17 @@
-import { ArrowDownLeft, ArrowUpRight, RefreshCw } from "lucide-react";
-import type { Transaction } from "../../types/TransactionType";
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  RefreshCw,
+  ReceiptText,
+} from "lucide-react";
+
+import type { recentTransactionResponse } from "../../types/TransactionType";
 import styles from "./Accounts.module.css";
 
 interface RecentTransactionsProps {
-  transactions: Transaction[];
+  transactions: recentTransactionResponse;
   loading: boolean;
   error: string | null;
-  page: number;
-  totalPages: number;
-  totalElements: number;
-  onPageChange: (page: number) => void;
   onRetry: () => void;
 }
 
@@ -25,8 +27,11 @@ const formatDate = (date: string) => {
   if (Number.isNaN(parsedDate.getTime())) return "—";
 
   return new Intl.DateTimeFormat("en-IN", {
-    dateStyle: "medium",
-    timeStyle: "short",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   }).format(parsedDate);
 };
 
@@ -34,10 +39,6 @@ const RecentTransactions = ({
   transactions,
   loading,
   error,
-  page,
-  totalPages,
-  totalElements,
-  onPageChange,
   onRetry,
 }: RecentTransactionsProps) => {
   return (
@@ -45,95 +46,93 @@ const RecentTransactions = ({
       <div className={styles.sectionHeading}>
         <div>
           <h2>Recent Transactions</h2>
-          <p>Transactions for the selected account.</p>
+          <p>Your latest account activity.</p>
         </div>
-        <span>{totalElements} total</span>
+
+        <span className={styles.transactionCount}>
+          {transactions?.length ?? 0} transactions
+        </span>
       </div>
 
       {loading ? (
-        <p className={styles.message} role="status">
-          Loading transactions...
-        </p>
+        <div className={styles.transactionState}>
+          <div className={styles.loadingSpinner} />
+          <p>Loading transactions...</p>
+        </div>
       ) : error ? (
-        <div className={styles.message} role="alert">
+        <div className={styles.transactionState} role="alert">
           <p>{error}</p>
           <button type="button" onClick={onRetry} className={styles.textButton}>
-            <RefreshCw size={15} /> Try again
+            <RefreshCw size={15} />
+            Try again
           </button>
         </div>
-      ) : transactions.length === 0 ? (
-        <p className={styles.message}>
-          No transactions found for this account.
-        </p>
+      ) : !transactions?.length ? (
+        <div className={styles.transactionState}>
+          <ReceiptText size={34} />
+          <h3>No transactions yet</h3>
+          <p>Your account transactions will appear here.</p>
+        </div>
       ) : (
-        <>
-          <div className={styles.transactionList}>
-            {transactions.map((transaction) => {
-              const isCredit =
-                transaction.transactionType.toUpperCase() === "CREDIT" ||
-                transaction.transactionType.toUpperCase() === "DEPOSIT";
+        <div className={styles.transactionList}>
+          {transactions.map((transaction) => {
+            const isCredit = transaction.type === "DEPOSIT";
 
-              return (
-                <article className={styles.transactionRow} key={transaction.id}>
-                  <div
-                    className={`${styles.transactionIcon} ${
-                      isCredit ? styles.creditIcon : styles.debitIcon
+            const status = transaction.status;
+
+            return (
+              <article
+                className={styles.transactionRow}
+                key={transaction.reference}
+              >
+                <div
+                  className={`${styles.transactionIcon} ${
+                    isCredit ? styles.creditIcon : styles.debitIcon
+                  }`}
+                >
+                  {isCredit ? (
+                    <ArrowDownLeft size={20} />
+                  ) : (
+                    <ArrowUpRight size={20} />
+                  )}
+                </div>
+
+                <div className={styles.transactionInfo}>
+                  <strong>{transaction.type}</strong>
+
+                  <span>{formatDate(transaction.createdAt)}</span>
+
+                  <span
+                    className={`${styles.transactionStatus} ${
+                      status === "COMPLETED"
+                        ? styles.statusCompleted
+                        : status === "FAILED"
+                          ? styles.statusFailed
+                          : styles.statusPending
                     }`}
                   >
-                    {isCredit ? (
-                      <ArrowDownLeft size={19} />
-                    ) : (
-                      <ArrowUpRight size={19} />
-                    )}
-                  </div>
+                    {status.replaceAll("_", " ")}
+                  </span>
 
-                  <div className={styles.transactionInfo}>
-                    <strong>
-                      {transaction.description || transaction.transactionType}
-                    </strong>
-                    <span>{formatDate(transaction.createdAt)}</span>
-                    <span className={styles.transactionStatus}>
-                      {transaction.status}
+                  {transaction.failureReason && (
+                    <span className={styles.failureReason}>
+                      {transaction.failureReason}
                     </span>
-                  </div>
+                  )}
+                </div>
 
-                  <strong
-                    className={
-                      isCredit ? styles.creditAmount : styles.debitAmount
-                    }
-                  >
-                    {isCredit ? "+" : "−"}
-                    {formatMoney(transaction.amount, transaction.currency)}
-                  </strong>
-                </article>
-              );
-            })}
-          </div>
-
-          {totalPages > 1 && (
-            <div className={styles.pagination}>
-              <button
-                type="button"
-                disabled={page === 0}
-                onClick={() => onPageChange(page - 1)}
-              >
-                Previous
-              </button>
-
-              <span>
-                Page {page + 1} of {totalPages}
-              </span>
-
-              <button
-                type="button"
-                disabled={page >= totalPages - 1}
-                onClick={() => onPageChange(page + 1)}
-              >
-                Next
-              </button>
-            </div>
-          )}
-        </>
+                <strong
+                  className={
+                    isCredit ? styles.creditAmount : styles.debitAmount
+                  }
+                >
+                  {isCredit ? "+" : "−"}
+                  {formatMoney(transaction.amount, transaction.currency)}
+                </strong>
+              </article>
+            );
+          })}
+        </div>
       )}
     </section>
   );

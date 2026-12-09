@@ -2,7 +2,7 @@
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background-color: #f8fafc;
+  background-color: var(--background-color);
 }
 
 .dashboardMain {
@@ -16,8 +16,9 @@
 .dashboardContent {
   flex: 1;
   min-width: 0;
-  padding: 28px 32px;
+  padding: clamp(18px, 2.2vw, 32px);
   overflow-x: hidden;
+  overscroll-behavior: contain;
 }
 
 .overlay {

@@ -13,6 +13,7 @@ import { authService } from "./services/authservice";
 import tokenManager from "./services/tokenManager";
 import type { AppDispatch } from "./store/store";
 import NotificationPage from "./pages/customer/notifications/NotificationsPage";
+import TransfersPage from "./pages/customer/transfers/TransfersPage";
 
 const Dashboard = lazy(() => import("./pages/customer/dashboard/Dashboard"));
 const AccountsPage = lazy(
@@ -114,6 +115,16 @@ function App() {
                   fallback={<div role="status">Loading notifications...</div>}
                 >
                   <NotificationPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/transfers"
+              element={
+                <Suspense
+                  fallback={<div role="status">Loading transfers...</div>}
+                >
+                  <TransfersPage />
                 </Suspense>
               }
             />

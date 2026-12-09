@@ -1,9 +1,9 @@
 .dashboard {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 0 28px;
-  color: #192943;
+  color: var(--text-primary);
 }
 
 .welcomeSection {
@@ -16,7 +16,7 @@
   gap: 20px;
   margin-bottom: 24px;
   padding: 25px 28px;
-  border: 1px solid #e1eaf8;
+  border: 1px solid var(--border-color);
   border-radius: 17px;
   background:
     radial-gradient(circle at 100% 0, rgb(55 105 186 / 10%), transparent 36%),
@@ -25,7 +25,7 @@
 
 .welcomeLabel {
   margin: 0 0 5px;
-  color: #2455a6;
+  color: var(--brand-700);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.4px;
@@ -34,7 +34,7 @@
 
 .welcomeSection h1 {
   margin: 0;
-  color: #10264b;
+  color: var(--brand-950);
   font-family: "Manrope", "DM Sans", sans-serif;
   font-size: clamp(24px, 3vw, 31px);
   font-weight: 800;
@@ -52,13 +52,13 @@
   align-items: center;
   gap: 9px;
   padding: 11px 14px;
-  border: 1px solid #e2eaf5;
+  border: 1px solid var(--border-color);
   border-radius: 11px;
   background: #fff;
   color: #586579;
   font-size: 13px;
   white-space: nowrap;
-  box-shadow: 0 5px 16px rgb(16 38 75 / 4%);
+  box-shadow: var(--shadow-sm);
 }
 
 .summaryGrid {
@@ -73,14 +73,14 @@
   overflow: hidden;
   min-width: 0;
   padding: 21px;
-  border: 1px solid #e4eaf3;
+  border: 1px solid var(--border-color);
   border-radius: 15px;
   background: #fff;
   transition:
     border-color 0.2s ease,
     transform 0.2s ease,
     box-shadow 0.2s ease;
-  box-shadow: 0 8px 24px rgb(16 38 75 / 4%);
+  box-shadow: var(--shadow-sm);
 }
 
 .summaryCard::before {
@@ -95,9 +95,9 @@
 }
 
 .summaryCard:hover {
-  border-color: #c9d9f5;
-  transform: translateY(-3px);
-  box-shadow: 0 16px 34px rgb(16 38 75 / 8%);
+  border-color: #c5d5ef;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .summaryTop {
@@ -119,17 +119,17 @@
 }
 
 .blue {
-  background: #edf3ff;
-  color: #2455a6;
+  background: var(--brand-100);
+  color: var(--brand-700);
 }
 
 .green {
-  background: #e8f7f0;
+  background: var(--success-light);
   color: #16865b;
 }
 
 .orange {
-  background: #fff4e9;
+  background: #fff5e9;
   color: #e89436;
 }
 
@@ -159,7 +159,7 @@
 
 .summaryAmount {
   margin: 0;
-  color: #10264b;
+  color: var(--brand-950);
   font-family: "Manrope", "DM Sans", sans-serif;
   font-size: 25px;
   font-weight: 800;
@@ -211,7 +211,7 @@
   gap: 13px;
   min-width: 0;
   padding: 17px;
-  border: 1px solid #e4eaf3;
+  border: 1px solid var(--border-color);
   border-radius: 15px;
   background: #fff;
   color: inherit;
@@ -220,13 +220,13 @@
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     transform 0.2s ease;
-  box-shadow: 0 7px 21px rgb(16 38 75 / 3%);
+  box-shadow: var(--shadow-sm);
 }
 
 .actionCard:hover {
   transform: translateY(-3px);
-  border-color: #c9d9f5;
-  box-shadow: 0 13px 28px rgb(16 38 75 / 8%);
+  border-color: #c5d5ef;
+  box-shadow: var(--shadow-md);
 }
 
 .actionCard:focus-visible,
@@ -372,7 +372,7 @@
   height: 38px;
   border-radius: 10px;
   background: #edf3ff;
-  color: #2455a6;
+  color: var(--brand-700);
 }
 
 .sampleNote {
@@ -845,7 +845,6 @@
   }
 }
 
-/* Screen reader only */
 .srOnly {
   position: absolute;
   width: 1px;
@@ -856,7 +855,6 @@
   white-space: nowrap;
 }
 
-/* Retry button */
 .accountRetryButton {
   display: inline-flex;
   align-items: center;
@@ -882,7 +880,6 @@
   outline-offset: 3px;
 }
 
-/* Additional statuses */
 .accountStatusBlocked,
 .accountStatusClosed {
   background: rgb(255 143 143 / 18%);
@@ -894,7 +891,6 @@
   color: #c5d8ff;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .summaryCard,
   .actionCard,

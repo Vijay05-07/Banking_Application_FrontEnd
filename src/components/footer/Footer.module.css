@@ -1,9 +1,9 @@
 .footer {
-  --footer-bg: #10264b;
+  --footer-bg: var(--brand-950);
   --footer-text: #d4deed;
   --footer-muted: #a8b8d0;
-  --footer-blue: #2864b7;
-  --footer-accent: #7da9ff;
+  --footer-blue: var(--brand-700);
+  --footer-accent: #8db4f4;
 
   width: 100%;
 
@@ -13,7 +13,7 @@
       rgba(40, 100, 183, 0.16),
       transparent 35%
     ),
-    linear-gradient(135deg, #10264b, #0b1c38);
+    linear-gradient(135deg, var(--brand-950), #0b1c38);
 
   color: var(--footer-text);
   font-family: "DM Sans", sans-serif;

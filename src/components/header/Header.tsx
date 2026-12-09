@@ -1,6 +1,8 @@
-import { Bell, Menu, Search } from "lucide-react";
+import { Bell, Menu, Search, X } from "lucide-react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
+import { useNotificationContext } from "../../hooks/useNotificationContext";
 import styles from "./Header.module.css";
 
 type HeaderProps = {
@@ -8,6 +10,16 @@ type HeaderProps = {
 };
 
 const Header = ({ onMenuClick }: HeaderProps) => {
+  const { unreadCount, latestNotification, dismissLatestNotification } =
+    useNotificationContext();
+
+  useEffect(() => {
+    if (!latestNotification) return;
+
+    const timeout = window.setTimeout(dismissLatestNotification, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [latestNotification, dismissLatestNotification]);
+
   return (
     <header className={styles.dashboardHeader}>
       <button
@@ -20,7 +32,6 @@ const Header = ({ onMenuClick }: HeaderProps) => {
         <Menu size={21} />
       </button>
 
-      {/* Search */}
       <div className={styles.headerSearch}>
         <Search size={19} />
         <input
@@ -30,18 +41,20 @@ const Header = ({ onMenuClick }: HeaderProps) => {
         />
       </div>
 
-      {/* Header Actions */}
       <div className={styles.headerActions}>
-        {/* Notifications */}
         <Link
           to="/notifications"
           className={styles.notificationButton}
-          aria-label="Notifications"
+          aria-label={`Notifications, ${unreadCount} unread`}
         >
           <Bell size={21} />
+          {unreadCount > 0 && (
+            <span className={styles.notificationBadge} aria-hidden="true">
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          )}
         </Link>
 
-        {/* User Profile */}
         <div className={styles.headerProfile}>
           <div className={styles.profileAvatar}>V</div>
 
@@ -52,6 +65,30 @@ const Header = ({ onMenuClick }: HeaderProps) => {
           </div>
         </div>
       </div>
+
+      {latestNotification && (
+        <div className={styles.notificationToast} role="status">
+          <Link
+            to="/notifications"
+            className={styles.notificationToastContent}
+            onClick={dismissLatestNotification}
+          >
+            <span className={styles.notificationToastLabel}>
+              New notification
+            </span>
+            <strong>{latestNotification.title}</strong>
+            <span>{latestNotification.message}</span>
+          </Link>
+          <button
+            type="button"
+            className={styles.notificationToastClose}
+            onClick={dismissLatestNotification}
+            aria-label="Dismiss new notification"
+          >
+            <X size={17} />
+          </button>
+        </div>
+      )}
     </header>
   );
 };

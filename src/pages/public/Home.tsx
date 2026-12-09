@@ -26,14 +26,6 @@ type Service = {
   description: string;
 };
 
-type PreviewAccount = {
-  type: string;
-  number: string;
-  balance: string;
-  icon: LucideIcon;
-  tone: "savings" | "current";
-};
-
 const services: Service[] = [
   {
     icon: Wallet,
@@ -68,28 +60,47 @@ const benefits = [
   "Timely updates about important activities",
 ];
 
-const previewAccounts: PreviewAccount[] = [
+const previewMetrics = [
   {
-    type: "Savings Account",
-    number: "1234",
-    balance: "₹1,00,000.00",
+    label: "Total balance",
+    value: "₹2.0L",
     icon: Wallet,
-    tone: "savings",
+    tone: "blue",
   },
   {
-    type: "Current Account",
-    number: "5678",
-    balance: "₹75,000.00",
+    label: "Monthly income",
+    value: "₹65K",
+    icon: ArrowDownLeft,
+    tone: "green",
+  },
+  {
+    label: "Monthly expenses",
+    value: "₹32K",
+    icon: ArrowUpRight,
+    tone: "orange",
+  },
+  {
+    label: "Total accounts",
+    value: "3",
     icon: CreditCard,
-    tone: "current",
+    tone: "purple",
   },
-  {
-    type: "Savings Account",
-    number: "9012",
-    balance: "₹25,000.00",
-    icon: Wallet,
-    tone: "savings",
-  },
+];
+
+const previewActions = [
+  { label: "Transfer", icon: ArrowUpRight },
+  { label: "Accounts", icon: CreditCard },
+  { label: "Transactions", icon: ChartNoAxesCombined },
+  { label: "Support", icon: ShieldCheck },
+];
+
+const previewMonths = [
+  { label: "Jul", income: 52, expenses: 29 },
+  { label: "Aug", income: 68, expenses: 41 },
+  { label: "Sep", income: 60, expenses: 38 },
+  { label: "Oct", income: 78, expenses: 49 },
+  { label: "Nov", income: 70, expenses: 46 },
+  { label: "Dec", income: 92, expenses: 57 },
 ];
 
 const securityFeatures = [
@@ -240,128 +251,167 @@ function Home() {
                   </div>
 
                   <div className={styles.previewGreeting}>
-                    <span>ILLUSTRATIVE DASHBOARD</span>
-                    <div className={styles.previewGreetingTitle}>
-                      Your finances, at a glance.
-                    </div>
-                  </div>
-
-                  <div className={styles.previewBalance}>
-                    <div className={styles.previewBalanceHeading}>
-                      <span>TOTAL AVAILABLE BALANCE</span>
-                      <div className={styles.balanceWallet}>
-                        <Wallet size={19} />
+                    <div className={styles.previewGreetingTop}>
+                      <div>
+                        <span>OVERVIEW · SAMPLE DATA</span>
+                        <div className={styles.previewGreetingTitle}>
+                          Welcome back
+                        </div>
                       </div>
+                      <span className={styles.previewDate}>Today</span>
                     </div>
-                    <div className={styles.previewBalanceAmount}>
-                      ₹2,00,000.00
-                    </div>
-                    <div className={styles.balanceFooter}>
-                      <span>Across 3 sample accounts</span>
-                      <span className={styles.demoTag}>DEMO</span>
-                    </div>
+                    <p>Here's an overview of your financial activity.</p>
                   </div>
 
-                  <div className={styles.previewAccounts}>
+                  <div className={styles.previewSummaryGrid}>
+                    {previewMetrics.map((metric) => {
+                      const MetricIcon = metric.icon;
+
+                      return (
+                        <div
+                          className={styles.previewSummaryCard}
+                          key={metric.label}
+                        >
+                          <div
+                            className={`${styles.previewMetricIcon} ${
+                              styles[metric.tone]
+                            }`}
+                          >
+                            <MetricIcon size={15} />
+                          </div>
+                          <span>{metric.label}</span>
+                          <strong>{metric.value}</strong>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className={styles.previewQuickActions}>
                     <div className={styles.previewSectionHeading}>
-                      <strong>My accounts</strong>
-                      <span>3 SAMPLE</span>
+                      <strong>Quick actions</strong>
+                      <span>Everyday banking</span>
                     </div>
 
-                    <div className={styles.previewAccountList}>
-                      {previewAccounts.map((account) => {
-                        const AccountIcon = account.icon;
+                    <div className={styles.previewActions}>
+                      {previewActions.map((action) => {
+                        const ActionIcon = action.icon;
 
                         return (
                           <div
-                            className={styles.previewAccount}
-                            key={account.number}
+                            className={styles.previewAction}
+                            key={action.label}
                           >
-                            <div
-                              className={`${styles.accountTypeIcon} ${
-                                account.tone === "current"
-                                  ? styles.current
-                                  : styles.savings
-                              }`}
-                            >
-                              <AccountIcon size={16} />
+                            <div className={styles.actionIcon}>
+                              <ActionIcon size={16} />
                             </div>
-
-                            <div className={styles.previewAccountDetails}>
-                              <strong>{account.type}</strong>
-                              <span>•••• {account.number}</span>
-                            </div>
-
-                            <div className={styles.previewAccountBalance}>
-                              <strong>{account.balance}</strong>
-                              <span className={styles.activeStatus}>
-                                <span />
-                                Active
-                              </span>
-                            </div>
+                            <span>{action.label}</span>
                           </div>
                         );
                       })}
                     </div>
                   </div>
 
-                  <div className={styles.previewQuickActions}>
-                    <div className={styles.previewSectionHeading}>
-                      <strong>Quick actions</strong>
+                  <div className={styles.previewAnalytics}>
+                    <div className={styles.previewAnalyticsHeader}>
+                      <div>
+                        <strong>Income vs. expenses</strong>
+                        <span>Your monthly overview</span>
+                      </div>
+                      <span className={styles.previewPeriod}>6 months</span>
                     </div>
 
-                    <div className={styles.previewActions}>
-                      <div>
-                        <div className={styles.actionIcon}>
-                          <ArrowDownLeft size={19} />
+                    <div className={styles.previewChartLegend}>
+                      <span>
+                        <i className={styles.incomeDot} />
+                        Income
+                      </span>
+                      <span>
+                        <i className={styles.expenseDot} />
+                        Expenses
+                      </span>
+                    </div>
+
+                    <div className={styles.previewChart}>
+                      {previewMonths.map((month) => (
+                        <div className={styles.previewMonth} key={month.label}>
+                          <div className={styles.previewBarGroup}>
+                            <span
+                              className={styles.previewIncomeBar}
+                              style={{ height: `${month.income}%` }}
+                            />
+                            <span
+                              className={styles.previewExpenseBar}
+                              style={{ height: `${month.expenses}%` }}
+                            />
+                          </div>
+                          <span className={styles.previewMonthLabel}>
+                            {month.label}
+                          </span>
                         </div>
-                        <span>Receive</span>
-                      </div>
-                      <div>
-                        <div className={styles.actionIcon}>
-                          <ArrowUpRight size={19} />
-                        </div>
-                        <span>Transfer</span>
-                      </div>
-                      <div>
-                        <div className={styles.actionIcon}>
-                          <CreditCard size={19} />
-                        </div>
-                        <span>Accounts</span>
-                      </div>
+                      ))}
                     </div>
                   </div>
 
-                  <div className={styles.previewActivity}>
-                    <div className={styles.activityHeading}>
-                      <strong>Recent activity</strong>
-                      <span>Sample data</span>
+                  <div className={styles.previewBottomGrid}>
+                    <div className={styles.previewPanel}>
+                      <div className={styles.previewSectionHeading}>
+                        <strong>My accounts</strong>
+                        <span>1 OF 3</span>
+                      </div>
+
+                      <div className={styles.previewAccountCard}>
+                        <div className={styles.previewAccountTop}>
+                          <div className={styles.previewAccountIcon}>
+                            <Wallet size={16} />
+                          </div>
+                          <span>ACTIVE</span>
+                        </div>
+                        <span className={styles.previewAccountLabel}>
+                          Available balance
+                        </span>
+                        <strong className={styles.previewAccountAmount}>
+                          ₹1,00,000
+                        </strong>
+                        <div className={styles.previewAccountFooter}>
+                          <span>Savings account</span>
+                          <span>•••• 1234</span>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className={styles.activityRow}>
-                      <div
-                        className={`${styles.activityIcon} ${styles.income}`}
-                      >
-                        <ArrowDownLeft size={17} />
+                    <div className={styles.previewPanel}>
+                      <div className={styles.previewSectionHeading}>
+                        <strong>Recent transactions</strong>
+                        <span>DEMO</span>
                       </div>
-                      <div className={styles.activityDetails}>
-                        <strong>Money received</strong>
-                        <span>Today · 10:30 AM</span>
-                      </div>
-                      <strong className={styles.incomeAmount}>+₹5,000</strong>
-                    </div>
 
-                    <div className={styles.activityRow}>
-                      <div
-                        className={`${styles.activityIcon} ${styles.expense}`}
-                      >
-                        <ArrowUpRight size={17} />
+                      <div className={styles.activityRow}>
+                        <div
+                          className={`${styles.activityIcon} ${styles.income}`}
+                        >
+                          <ArrowDownLeft size={14} />
+                        </div>
+                        <div className={styles.activityDetails}>
+                          <strong>Money received</strong>
+                          <span>Today · 10:30 AM</span>
+                        </div>
+                        <strong className={styles.incomeAmount}>+₹5,000</strong>
                       </div>
-                      <div className={styles.activityDetails}>
-                        <strong>Online payment</strong>
-                        <span>Yesterday · 04:15 PM</span>
+
+                      <div className={styles.activityRow}>
+                        <div
+                          className={`${styles.activityIcon} ${styles.expense}`}
+                        >
+                          <ArrowUpRight size={14} />
+                        </div>
+                        <div className={styles.activityDetails}>
+                          <strong>Online payment</strong>
+                          <span>Yesterday · 04:15 PM</span>
+                        </div>
+                        <strong className={styles.expenseAmount}>
+                          -₹1,200
+                        </strong>
                       </div>
-                      <strong className={styles.expenseAmount}>-₹1,200</strong>
                     </div>
                   </div>
                 </div>

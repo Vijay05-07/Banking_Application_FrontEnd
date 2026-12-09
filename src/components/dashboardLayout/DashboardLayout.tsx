@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import Sidebar from "../sidebar/Sidebar";
 import Header from "../header/Header";
+import { NotificationProvider } from "../../contexts/NotificationContext";
 
 import styles from "./DashboardLayout.module.css";
 
@@ -23,24 +24,29 @@ const DashboardLayout = () => {
   }, []);
 
   return (
-    <div className={styles.dashboardLayout}>
-      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
-      {isSidebarOpen && (
-        <button
-          type="button"
-          className={styles.overlay}
-          onClick={() => setIsSidebarOpen(false)}
-          aria-label="Close navigation"
+    <NotificationProvider>
+      <div className={styles.dashboardLayout}>
+        <Sidebar
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
         />
-      )}
+        {isSidebarOpen && (
+          <button
+            type="button"
+            className={styles.overlay}
+            onClick={() => setIsSidebarOpen(false)}
+            aria-label="Close navigation"
+          />
+        )}
 
-      <div className={styles.dashboardMain}>
-        <Header onMenuClick={() => setIsSidebarOpen((isOpen) => !isOpen)} />
-        <main className={styles.dashboardContent}>
-          <Outlet />
-        </main>
+        <div className={styles.dashboardMain}>
+          <Header onMenuClick={() => setIsSidebarOpen((isOpen) => !isOpen)} />
+          <main className={styles.dashboardContent}>
+            <Outlet />
+          </main>
+        </div>
       </div>
-    </div>
+    </NotificationProvider>
   );
 };
 

@@ -1,9 +1,15 @@
 import { useCallback, useState } from "react";
 import { transactionService } from "../services/transactionService";
-import type { Transaction } from "../types/TransactionType";
+import type {
+  MonthlyTransactionAnalytics,
+  TransactionSummary,
+} from "../types/TransactionType";
 
 export const useTransaction = () => {
-  const [transactions, setTransaction] = useState<Transaction[]>([]);
+  const [transactionSummary, setTransactionSummary] =
+    useState<TransactionSummary | null>(null);
+  const [monthlyTransactionAnalytics, setMonthlyTransactionAnalytics] =
+    useState<MonthlyTransactionAnalytics[] | null>(null);
   const [transactionError, setTransactionError] = useState<string | null>(null);
   const [transactionLoading, setTransactionloading] = useState(false);
 
@@ -12,9 +18,9 @@ export const useTransaction = () => {
       setTransactionloading(true);
       setTransactionError(null);
 
-      const data = await transactionService.myTransactions();
+      const data = await transactionService.transactionSummary();
 
-      setTransaction(data);
+      setTransactionSummary(data);
 
       return data;
     } catch (error) {
@@ -25,10 +31,28 @@ export const useTransaction = () => {
     }
   }, []);
 
+  const getMonthlyTransactionAnalytics = useCallback(async () => {
+    try {
+      setTransactionloading(true);
+      setTransactionError(null);
+
+      const data = await transactionService.monthlyTransactionAnalytics();
+
+      return setMonthlyTransactionAnalytics(data);
+    } catch (error) {
+      setTransactionError("failed to fetch transaction");
+      throw error;
+    } finally {
+      setTransactionloading(false);
+    }
+  }, []);
+
   return {
-    transactions,
+    transactionSummary,
     transactionError,
     transactionLoading,
     getMyTransactions,
+    monthlyTransactionAnalytics,
+    getMonthlyTransactionAnalytics,
   };
 };

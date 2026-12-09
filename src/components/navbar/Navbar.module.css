@@ -5,18 +5,19 @@
   left: 0;
   z-index: 1000;
 
-  --navy: #10264b;
-  --blue: #2455a6;
+  --navy: var(--brand-950);
+  --blue: var(--brand-700);
   --blue-hover: #1b4388;
-  --blue-light: #edf3ff;
-  --text: #192943;
-  --muted: #586579;
+  --blue-light: var(--brand-100);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
   --white: #ffffff;
   --border: #e9edf4;
 
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 3px 14px rgba(16, 38, 75, 0.06);
   border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
 }
 
 .navbarContainer {
@@ -118,7 +119,7 @@
   color: var(--blue);
   padding: 11px 22px;
   border: 1px solid var(--blue);
-  border-radius: 6px;
+  border-radius: 9px;
 }
 
 .loginBtn:hover {
@@ -135,7 +136,7 @@
     linear-gradient(135deg, #10264b, #2864b7);
   padding: 12px 22px;
   border: 1px solid var(--blue);
-  border-radius: 6px;
+  border-radius: 9px;
 }
 
 .registerBtn:hover {
