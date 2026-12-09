@@ -89,11 +89,11 @@
 .summaryCard,
 .detailsCard,
 .transactionsCard {
-  background: #fff;
-  border: 1px solid #e4eaf3;
-  border-radius: 16px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
   padding: 22px;
-  box-shadow: 0 8px 24px rgb(16 38 75 / 4%);
+  box-shadow: var(--shadow-sm);
 }
 
 .summaryCard {
@@ -118,8 +118,8 @@
 
 .summaryCard:hover {
   transform: translateY(-3px);
-  border-color: #c9d9f5;
-  box-shadow: 0 16px 34px rgb(16 38 75 / 8%);
+  border-color: #c5d5ef;
+  box-shadow: var(--shadow-md);
 }
 
 .summaryIcon,
@@ -191,10 +191,10 @@
   flex-direction: column;
   overflow: hidden;
   padding: 0;
-  border: 1px solid #e4eaf3;
-  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
   background: linear-gradient(160deg, #fff 42%, #f8faff 100%);
-  box-shadow: 0 8px 24px rgb(16 38 75 / 5%);
+  box-shadow: var(--shadow-sm);
   transition:
     transform 200ms ease,
     border-color 200ms ease,
@@ -203,8 +203,8 @@
 
 .accountCard:hover {
   transform: translateY(-4px);
-  border-color: #c9d9f5;
-  box-shadow: 0 17px 36px rgb(16 38 75 / 10%);
+  border-color: #c5d5ef;
+  box-shadow: var(--shadow-md);
 }
 
 .accountSelectButton {
@@ -231,7 +231,9 @@
 
 .selectedAccountCard {
   border-color: #3769ba;
-  box-shadow: 0 0 0 3px rgb(55 105 186 / 12%), 0 12px 28px rgb(16 38 75 / 8%);
+  box-shadow:
+    0 0 0 3px rgb(55 105 186 / 12%),
+    0 12px 28px rgb(16 38 75 / 8%);
 }
 
 .accountCardTop,
@@ -356,7 +358,7 @@
 }
 
 .detailRow strong {
-  color: #10264b;
+  color: var(--brand-950);
   font-size: 14px;
   overflow-wrap: anywhere;
 }
@@ -499,23 +501,6 @@
     grid-template-columns: 1fr;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .summaryCard,
-    .accountCard,
-    .primaryButton,
-    .viewDetailsButton,
-    .viewDetailsButton svg {
-      transition: none;
-    }
-
-    .summaryCard:hover,
-    .accountCard:hover,
-    .primaryButton:hover,
-    .viewDetailsButton:hover svg {
-      transform: none;
-    }
-  }
-
   .summaryCard,
   .detailsCard,
   .transactionsCard {
@@ -538,5 +523,22 @@
   .pagination {
     justify-content: space-between;
     gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summaryCard,
+  .accountCard,
+  .primaryButton,
+  .viewDetailsButton,
+  .viewDetailsButton svg {
+    transition: none;
+  }
+
+  .summaryCard:hover,
+  .accountCard:hover,
+  .primaryButton:hover,
+  .viewDetailsButton:hover svg {
+    transform: none;
   }
 }

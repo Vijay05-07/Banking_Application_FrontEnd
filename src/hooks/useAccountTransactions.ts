@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { transactionService } from "../services/transactionService";
-import type { Transaction } from "../types/TransactionType";
+import type { recentTransactionResponse } from "../types/TransactionType";
 
-export const useAccountTransactions = (accountNumber: string | null) => {
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+export const useAccountTransactions = (id: number | null) => {
+  const [transactions, setTransactions] = useState<recentTransactionResponse>(
+    [],
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(0);
@@ -11,7 +13,7 @@ export const useAccountTransactions = (accountNumber: string | null) => {
   const [totalElements, setTotalElements] = useState(0);
 
   const loadTransactions = useCallback(async () => {
-    if (!accountNumber) {
+    if (id === null) {
       setTransactions([]);
       setTotalPages(0);
       setTotalElements(0);
@@ -23,21 +25,15 @@ export const useAccountTransactions = (accountNumber: string | null) => {
     try {
       setLoading(true);
       setError(null);
-      const data = await transactionService.accountTransactions(
-        accountNumber,
-        page,
-        10,
-      );
-      setTransactions(data.content ?? []);
-      setTotalPages(data.totalPages ?? 0);
-      setTotalElements(data.totalElements ?? data.content?.length ?? 0);
+      const data = await transactionService.recentTransactions(id);
+      setTransactions(data);
     } catch {
       setTransactions([]);
       setError("Failed to fetch transactions");
     } finally {
       setLoading(false);
     }
-  }, [accountNumber, page]);
+  }, [id]);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {

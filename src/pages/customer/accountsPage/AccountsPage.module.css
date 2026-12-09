@@ -1,6 +1,6 @@
 .accountsPage {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 0 28px;
 }
@@ -10,15 +10,15 @@
 .pageError {
   padding: 42px 24px;
   text-align: center;
-  border: 1px solid #e4eaf3;
-  border-radius: 16px;
-  background: #fff;
-  color: #586579;
-  box-shadow: 0 10px 28px rgb(16 38 75 / 5%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-color);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
 }
 
 .emptyState h2 {
-  color: #10264b;
+  color: var(--brand-950);
   margin: 0 0 8px;
 }
 
@@ -28,23 +28,25 @@
 
 .pageError button {
   margin-top: 12px;
-  border: 1px solid #d5e1f3;
+  border: 1px solid var(--brand-700);
   border-radius: 9px;
-  background: linear-gradient(135deg, #10264b, #2864b7);
+  background: var(--brand-700);
   color: #fff;
   padding: 10px 16px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 .pageError button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgb(25 70 143 / 18%);
+  box-shadow: var(--shadow-md);
 }
 
 .pageError button:focus-visible {
-  outline: 3px solid #72a8f4;
+  outline: 3px solid rgba(57, 120, 232, 0.35);
   outline-offset: 3px;
 }
 

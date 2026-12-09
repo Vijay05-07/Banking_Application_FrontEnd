@@ -56,7 +56,7 @@ const AccountDetailsPage = () => {
       minute: "2-digit",
     });
 
-  if (loading) {
+  if (loading && accountNumber) {
     return (
       <MotionConfig reducedMotion="user">
         <motion.main
@@ -73,7 +73,7 @@ const AccountDetailsPage = () => {
     );
   }
 
-  if (error || !account) {
+  if (!accountNumber || error || !account) {
     return (
       <MotionConfig reducedMotion="user">
         <motion.main
@@ -83,7 +83,12 @@ const AccountDetailsPage = () => {
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
           <div className={styles.message} role="alert">
-            <p>{error ?? "Account not found."}</p>
+            <p>
+              {error ??
+                (accountNumber
+                  ? "Account not found."
+                  : "Account number is missing.")}
+            </p>
             <button type="button" onClick={() => navigate("/accounts")}>
               Back to Accounts
             </button>
@@ -103,90 +108,90 @@ const AccountDetailsPage = () => {
       >
         <button
           type="button"
-        className={styles.backButton}
-        onClick={() => navigate("/accounts")}
-      >
-        <ArrowLeft size={17} />
-        Back to Accounts
-      </button>
-
-      <header className={styles.header}>
-        <div>
-          <h1>Account Details</h1>
-          <p>View your account information and balance.</p>
-        </div>
-
-        <span
-          className={`${styles.status} ${
-            account.accountStatus === "ACTIVE"
-              ? styles.active
-              : account.accountStatus === "BLOCKED"
-                ? styles.blocked
-                : styles.inactive
-          }`}
+          className={styles.backButton}
+          onClick={() => navigate("/accounts")}
         >
-          {account.accountStatus}
-        </span>
-      </header>
+          <ArrowLeft size={17} />
+          Back to Accounts
+        </button>
 
-      <section className={styles.accountCard}>
-        <div className={styles.accountTop}>
-          <div className={styles.accountIcon}>
-            <Wallet size={25} />
+        <header className={styles.header}>
+          <div>
+            <h1>Account Details</h1>
+            <p>View your account information and balance.</p>
+          </div>
+
+          <span
+            className={`${styles.status} ${
+              account.accountStatus === "ACTIVE"
+                ? styles.active
+                : account.accountStatus === "BLOCKED"
+                  ? styles.blocked
+                  : styles.inactive
+            }`}
+          >
+            {account.accountStatus}
+          </span>
+        </header>
+
+        <section className={styles.accountCard}>
+          <div className={styles.accountTop}>
+            <div className={styles.accountIcon}>
+              <Wallet size={25} />
+            </div>
+
+            <div>
+              <span className={styles.label}>Account Type</span>
+              <h2>{account.accountType} ACCOUNT</h2>
+              <p>{account.accountNumber}</p>
+            </div>
+          </div>
+
+          <div className={styles.balanceSection}>
+            <span className={styles.label}>Available Balance</span>
+            <h1>{formatCurrency(account.balance, account.currency)}</h1>
+          </div>
+
+          <div className={styles.detailsGrid}>
+            <div>
+              <span className={styles.label}>Account ID</span>
+              <strong>{account.accountNumber}</strong>
+            </div>
+
+            <div>
+              <span className={styles.label}>Customer ID</span>
+              <strong>{account.customerId}</strong>
+            </div>
+
+            <div>
+              <span className={styles.label}>Currency</span>
+              <strong>{account.currency}</strong>
+            </div>
+
+            <div>
+              <span className={styles.label}>Account Status</span>
+              <strong>{account.accountStatus}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.dateCard}>
+          <div>
+            <CalendarDays size={20} />
+            <div>
+              <span className={styles.label}>Account Created</span>
+              <strong>{formatDate(account.createdAt)}</strong>
+            </div>
           </div>
 
           <div>
-            <span className={styles.label}>Account Type</span>
-            <h2>{account.accountType} ACCOUNT</h2>
-            <p>{account.accountNumber}</p>
+            <CalendarDays size={20} />
+            <div>
+              <span className={styles.label}>Last Updated</span>
+              <strong>{formatDate(account.updatedAt)}</strong>
+            </div>
           </div>
-        </div>
-
-        <div className={styles.balanceSection}>
-          <span className={styles.label}>Available Balance</span>
-          <h1>{formatCurrency(account.balance, account.currency)}</h1>
-        </div>
-
-        <div className={styles.detailsGrid}>
-          <div>
-            <span className={styles.label}>Account ID</span>
-            <strong>{account.accountNumber}</strong>
-          </div>
-
-          <div>
-            <span className={styles.label}>Customer ID</span>
-            <strong>{account.customerId}</strong>
-          </div>
-
-          <div>
-            <span className={styles.label}>Currency</span>
-            <strong>{account.currency}</strong>
-          </div>
-
-          <div>
-            <span className={styles.label}>Account Status</span>
-            <strong>{account.accountStatus}</strong>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.dateCard}>
-        <div>
-          <CalendarDays size={20} />
-          <div>
-            <span className={styles.label}>Account Created</span>
-            <strong>{formatDate(account.createdAt)}</strong>
-          </div>
-        </div>
-
-        <div>
-          <CalendarDays size={20} />
-          <div>
-            <span className={styles.label}>Last Updated</span>
-            <strong>{formatDate(account.updatedAt)}</strong>
-          </div>
-        </div>
-      </section>
+        </section>
       </motion.main>
     </MotionConfig>
   );

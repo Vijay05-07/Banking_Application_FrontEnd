@@ -6,7 +6,7 @@
   gap: 22px;
   margin: 0 auto;
   padding: 0 0 28px;
-  color: #192943;
+  color: var(--text-primary);
 }
 
 .backButton {
@@ -16,14 +16,14 @@
   gap: 8px;
   width: fit-content;
   padding: 8px 13px;
-  border: 1px solid #e2eaf5;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  color: #2455a6;
+  color: var(--brand-700);
   background: #fff;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgb(16 38 75 / 4%);
+  box-shadow: var(--shadow-sm);
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -75,7 +75,7 @@
   background:
     radial-gradient(ellipse at 100% 0, rgb(91 145 228 / 38%), transparent 48%),
     linear-gradient(135deg, #173b70 0%, #10264b 58%, #0c1e3c 100%);
-  box-shadow: 0 18px 42px rgb(16 38 75 / 19%);
+  box-shadow: 0 16px 38px rgb(16 38 75 / 17%);
 }
 
 .accountTop {
@@ -198,11 +198,11 @@
   align-items: flex-start;
   gap: 13px;
   padding: 20px;
-  border: 1px solid #e4eaf3;
+  border: 1px solid var(--border-color);
   border-radius: 15px;
   color: #2455a6;
   background: #fff;
-  box-shadow: 0 8px 24px rgb(16 38 75 / 5%);
+  box-shadow: var(--shadow-sm);
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -228,12 +228,12 @@
 
 .message {
   padding: 36px 24px;
-  border: 1px solid #e4eaf3;
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   color: #586579;
   background: #fff;
   text-align: center;
-  box-shadow: 0 10px 28px rgb(16 38 75 / 5%);
+  box-shadow: var(--shadow-sm);
 }
 
 .message button {
@@ -242,7 +242,7 @@
   border: 1px solid transparent;
   border-radius: 9px;
   color: #fff;
-  background: linear-gradient(135deg, #10264b, #2864b7);
+  background: var(--brand-700);
   font-weight: 700;
   cursor: pointer;
   transition:

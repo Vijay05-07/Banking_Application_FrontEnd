@@ -37,12 +37,9 @@ const AccountsPage = () => {
     transactions,
     loading: transactionsLoading,
     error: transactionsError,
-    page,
-    totalPages,
-    totalElements,
     setPage,
     retry,
-  } = useAccountTransactions(selectedAccount?.accountNumber ?? null);
+  } = useAccountTransactions(selectedAccount?.id ?? null);
 
   useEffect(() => {
     void getMyAccounts();
@@ -105,10 +102,6 @@ const AccountsPage = () => {
                 transactions={transactions}
                 loading={transactionsLoading}
                 error={transactionsError}
-                page={page}
-                totalPages={totalPages}
-                totalElements={totalElements}
-                onPageChange={setPage}
                 onRetry={retry}
               />
             )}

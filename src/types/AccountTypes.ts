@@ -1,4 +1,5 @@
 export interface AccountResponse {
+  id: number;
   customerId: number;
   accountNumber: string;
   accountType: string;
