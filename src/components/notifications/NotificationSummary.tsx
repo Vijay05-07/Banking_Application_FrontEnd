@@ -13,7 +13,7 @@ const NotificationSummary = ({
 }: NotificationSummaryProps) => {
   const summaryItems = [
     {
-      label: "Total Notifications",
+      label: "Matching notifications",
       value: totalNotifications,
       icon: Bell,
     },

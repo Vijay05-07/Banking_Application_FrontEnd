@@ -1,13 +1,14 @@
 .notificationPage {
-  width: 100%;
-  padding: 28px;
+  width: min(100%, 1120px);
   min-height: 100%;
+  margin: 0 auto;
+  padding: 4px 0 28px;
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .error {
@@ -15,81 +16,96 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
-  padding: 14px 18px;
-  color: #b42318;
-  background: #fff5f4;
-  border: 1px solid #fecdca;
+  margin-bottom: 14px;
+  padding: 13px 15px;
+  color: #9f2924;
+  background: #fff6f5;
+  border: 1px solid #f5d6d3;
   border-radius: 10px;
 }
 
 .error p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .error button {
-  padding: 8px 14px;
+  flex-shrink: 0;
+  padding: 7px 12px;
   color: #ffffff;
-  background: #b42318;
+  background: #b33a32;
   border: none;
   border-radius: 7px;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .error button:hover {
-  background: #912018;
+  background: #922b25;
+}
+
+.error button:focus-visible,
+.pagination button:focus-visible {
+  outline: 3px solid rgba(57, 120, 232, 0.3);
+  outline-offset: 2px;
 }
 
 .pagination {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 18px;
+  gap: 14px;
+  padding: 4px 0;
 }
 
 .pagination button {
-  padding: 9px 16px;
-  color: #2455a6;
+  min-height: 36px;
+  padding: 8px 13px;
+  color: #425570;
   background: #ffffff;
-  border: 1px solid #d7e2f2;
+  border: 1px solid #e0e6ef;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .pagination button:hover:not(:disabled) {
-  color: #ffffff;
-  background: #2455a6;
-  border-color: #2455a6;
+  color: #2455a6;
+  background: #f3f7ff;
+  border-color: #b9ccef;
 }
 
 .pagination button:disabled {
-  opacity: 0.45;
+  color: #9aa4b2;
+  background: #f8f9fb;
+  border-color: #e8ebf0;
   cursor: not-allowed;
 }
 
 .pagination span {
-  color: #64748b;
-  font-size: 13px;
+  color: #66748a;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .notificationPage {
-    padding: 20px;
+    padding: 0 0 20px;
   }
 }
 
 @media (max-width: 480px) {
-  .notificationPage {
-    padding: 14px;
+  .pagination {
+    gap: 9px;
   }
 
-  .pagination {
-    gap: 12px;
+  .pagination button {
+    padding: 7px 10px;
   }
 }

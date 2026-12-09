@@ -1,18 +1,22 @@
-
 .skeletonList {
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e7ebf2;
+  border-radius: 12px;
 }
 
 .skeletonItem {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
-  padding: 20px;
+  padding: 18px 22px;
   background: #ffffff;
-  border: 1px solid #e8edf4;
-  border-radius: 14px;
+}
+
+.skeletonItem + .skeletonItem {
+  border-top: 1px solid #edf0f5;
 }
 
 .skeletonIcon,
@@ -20,15 +24,10 @@
 .skeletonMessage,
 .skeletonDate,
 .skeletonAction {
-  background: linear-gradient(
-    90deg,
-    #edf1f7 25%,
-    #f7f9fc 50%,
-    #edf1f7 75%
-  );
+  background: linear-gradient(90deg, #edf1f7 25%, #f8faff 50%, #edf1f7 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite linear;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .skeletonIcon {
@@ -47,25 +46,25 @@
 }
 
 .skeletonTitle {
-  width: 35%;
-  height: 16px;
+  width: 32%;
+  height: 14px;
 }
 
 .skeletonMessage {
-  width: 75%;
-  height: 13px;
+  width: 72%;
+  height: 12px;
 }
 
 .skeletonDate {
-  width: 22%;
-  height: 11px;
+  width: 19%;
+  height: 10px;
 }
 
 .skeletonAction {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: 9px;
 }
 
 @keyframes shimmer {
@@ -81,7 +80,7 @@
 @media (max-width: 600px) {
   .skeletonItem {
     gap: 12px;
-    padding: 15px;
+    padding: 15px 14px;
   }
 
   .skeletonTitle {

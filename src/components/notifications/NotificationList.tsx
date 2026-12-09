@@ -1,4 +1,3 @@
-
 import NotificationItem from "./NotificationItem";
 import NotificationEmptyState from "./NotificationEmptyState";
 import NotificationSkeleton from "./NotificationSkeleton";
@@ -36,7 +35,11 @@ const NotificationList = ({
   }
 
   return (
-    <div className={styles.notificationList}>
+    <div
+      className={styles.notificationList}
+      role="list"
+      aria-label="Notifications"
+    >
       {notifications.map((notification) => (
         <NotificationItem
           key={notification.id}

@@ -1,24 +1,22 @@
-
 .notificationItem {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
-  padding: 20px;
-  border: 1px solid #e8edf5;
-  border-radius: 12px;
+  padding: 18px 22px;
   background: #ffffff;
-  transition: background 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: background-color 0.18s ease;
 }
 
 .notificationItem:hover {
-  border-color: #cbd8ec;
-  box-shadow: 0 4px 14px rgba(16, 38, 75, 0.06);
+  background: #f8faff;
 }
 
 .unread {
-  background: #f7f9fd;
-  border-left: 3px solid #2455a6;
+  background: #f5f8ff;
+}
+
+.unread:hover {
+  background: #eff5ff;
 }
 
 .read {
@@ -30,61 +28,103 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e4ebf7;
   border-radius: 12px;
-  color: #2455a6;
-  background: #edf3ff;
+  color: #3978e8;
+  background: #f1f5fd;
 }
 
 .content {
+  display: block;
   flex: 1;
   min-width: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
 }
 
 .clickableContent {
   cursor: pointer;
 }
 
-.clickableContent:focus-visible {
+.clickableContent:focus-visible,
+.readButton:focus-visible {
+  outline: 3px solid rgba(57, 120, 232, 0.35);
+  outline-offset: 4px;
   border-radius: 4px;
-  outline: 3px solid #72a8f4;
-  outline-offset: 3px;
 }
 
 .heading {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 7px;
+  gap: 10px;
+  margin-bottom: 4px;
 }
 
-.heading h3 {
-  margin: 0;
-  color: #10264b;
-  font-size: 15px;
-  font-weight: 600;
+.title {
+  overflow: hidden;
+  color: #182338;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.unreadDot {
-  width: 8px;
-  height: 8px;
+.unreadLabel {
   flex-shrink: 0;
-  border-radius: 50%;
-  background: #2455a6;
+  padding: 2px 7px;
+  color: #2455a6;
+  background: #e7efff;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .message {
-  margin: 0 0 10px;
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 8px;
   color: #64748b;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.55;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
 .date {
-  color: #94a3b8;
-  font-size: 12px;
+  color: #8793a7;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.type {
+  overflow: hidden;
+  max-width: 180px;
+  color: #6c7b93;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.type::after {
+  content: "·";
+  margin-left: 9px;
+  color: #c2cad6;
 }
 
 .readButton {
@@ -94,41 +134,44 @@
   flex-shrink: 0;
   width: 34px;
   height: 34px;
-  border: 1px solid #dbe5f3;
-  border-radius: 8px;
-  color: #2455a6;
+  border: 1px solid #dce5f2;
+  border-radius: 10px;
+  color: #52647e;
   background: #ffffff;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .readButton:hover {
   color: #ffffff;
-  background: #2455a6;
-  border-color: #2455a6;
+  background: #3978e8;
+  border-color: #3978e8;
 }
 
-@media (max-width: 576px) {
+@media (max-width: 600px) {
   .notificationItem {
-    gap: 11px;
-    padding: 14px;
+    gap: 12px;
+    padding: 15px 14px;
   }
 
   .iconWrapper {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
 
-  .heading h3 {
-    font-size: 14px;
-  }
-
-  .message {
+  .title {
     font-size: 13px;
   }
 
+  .message {
+    font-size: 12px;
+  }
+
   .readButton {
-    width: 30px;
-    height: 30px;
+    width: 31px;
+    height: 31px;
   }
 }

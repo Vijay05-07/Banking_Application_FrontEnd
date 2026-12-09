@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import NotificationHeader from "../../../components/notifications/NotificationHeader";
 import NotificationSummary from "../../../components/notifications/NotificationSummary";
@@ -43,9 +42,7 @@ const NotificationPage = () => {
     setPage(0);
   };
 
-  const handleNotificationClick = (
-    notification: NotificationResponse
-  ) => {
+  const handleNotificationClick = (notification: NotificationResponse) => {
     setSelectedNotification({
       ...notification,
       read: true,
@@ -55,6 +52,10 @@ const NotificationPage = () => {
       markAsRead(notification.id);
     }
   };
+
+  const handleModalClose = useCallback(() => {
+    setSelectedNotification(null);
+  }, []);
 
   return (
     <main className={styles.notificationPage}>
@@ -123,7 +124,7 @@ const NotificationPage = () => {
       {selectedNotification && (
         <NotificationDetailsModal
           notification={selectedNotification}
-          onClose={() => setSelectedNotification(null)}
+          onClose={handleModalClose}
         />
       )}
     </main>

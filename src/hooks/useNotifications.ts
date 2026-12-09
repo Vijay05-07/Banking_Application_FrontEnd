@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 
 import { notificationService } from "../services/notificationService";
+import { useNotificationContext } from "./useNotificationContext";
 
 import type {
   NotificationFilter,
@@ -8,10 +9,11 @@ import type {
 } from "../types/NotificationTypes";
 
 export const useNotifications = (filter: NotificationFilter = "ALL") => {
+  const { unreadCount, notificationVersion, refreshUnreadCount } =
+    useNotificationContext();
   const [notifications, setNotifications] = useState<NotificationResponse[]>(
     [],
   );
-  const [unreadCount, setUnreadCount] = useState<number>(0);
 
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,15 +24,6 @@ export const useNotifications = (filter: NotificationFilter = "ALL") => {
   const [refreshVersion, setRefreshVersion] = useState<number>(0);
 
   const [search, setSearch] = useState<string>("");
-
-  const fetchUnreadCount = useCallback(async () => {
-    try {
-      const count = await notificationService.getUnreadCount();
-      setUnreadCount(count);
-    } catch (err) {
-      console.error("Unable to fetch unread count:", err);
-    }
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -72,29 +65,7 @@ export const useNotifications = (filter: NotificationFilter = "ALL") => {
     return () => {
       active = false;
     };
-  }, [filter, page, refreshVersion, search]);
-
-  useEffect(() => {
-    let active = true;
-
-    const loadUnreadCount = async () => {
-      try {
-        const count = await notificationService.getUnreadCount();
-
-        if (active) {
-          setUnreadCount(count);
-        }
-      } catch (err) {
-        console.error("Unable to fetch unread count:", err);
-      }
-    };
-
-    loadUnreadCount();
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  }, [filter, notificationVersion, page, refreshVersion, search]);
 
   const markAsRead = async (notificationId: number) => {
     const notification = notifications.find(
@@ -112,7 +83,8 @@ export const useNotifications = (filter: NotificationFilter = "ALL") => {
         ),
       );
 
-      setUnreadCount((prev) => Math.max(prev - 1, 0));
+      setRefreshVersion((version) => version + 1);
+      void refreshUnreadCount();
     } catch (err) {
       console.error("Unable to mark notification as read:", err);
       setError("Unable to update notification status.");
@@ -132,7 +104,8 @@ export const useNotifications = (filter: NotificationFilter = "ALL") => {
         })),
       );
 
-      setUnreadCount(0);
+      setRefreshVersion((version) => version + 1);
+      void refreshUnreadCount();
     } catch (err) {
       console.error("Unable to mark all notifications as read:", err);
       setError("Unable to update notification status.");
@@ -146,8 +119,8 @@ export const useNotifications = (filter: NotificationFilter = "ALL") => {
 
   const refreshNotifications = useCallback(() => {
     setRefreshVersion((version) => version + 1);
-    void fetchUnreadCount();
-  }, [fetchUnreadCount]);
+    void refreshUnreadCount();
+  }, [refreshUnreadCount]);
 
   return {
     notifications,

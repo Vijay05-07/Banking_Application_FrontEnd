@@ -12,11 +12,7 @@ interface NotificationFiltersProps {
   onSearchChange: (value: string) => void;
 }
 
-const filters: NotificationFilterType[] = [
-  "ALL",
-  "UNREAD",
-  "READ",
-];
+const filters: NotificationFilterType[] = ["ALL", "UNREAD", "READ"];
 
 const NotificationFilters = ({
   activeFilter,
@@ -26,7 +22,11 @@ const NotificationFilters = ({
 }: NotificationFiltersProps) => {
   return (
     <div className={styles.notificationFilters}>
-      <div className={styles.filterTabs}>
+      <div
+        className={styles.filterTabs}
+        role="group"
+        aria-label="Filter notifications"
+      >
         {filters.map((filter) => (
           <button
             key={filter}
@@ -46,7 +46,7 @@ const NotificationFilters = ({
         <Search size={18} className={styles.searchIcon} />
 
         <input
-          type="text"
+          type="search"
           placeholder="Search notifications..."
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}

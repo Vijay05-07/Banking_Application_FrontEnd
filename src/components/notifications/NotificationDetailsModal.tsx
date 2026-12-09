@@ -1,4 +1,9 @@
 import { X, Bell, CheckCircle } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 
 import type { NotificationResponse } from "../../types/NotificationTypes";
 
@@ -26,14 +31,51 @@ const NotificationDetailsModal = ({
   notification,
   onClose,
 }: NotificationDetailsModalProps) => {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const modalRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  const handleModalKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Tab") return;
+
+    const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusableElements?.length) return;
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  };
+
   return (
     <div className={styles.overlay} onClick={onClose}>
       <section
         className={styles.modal}
+        ref={modalRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="notification-title"
+        aria-describedby="notification-message"
         onClick={(event) => event.stopPropagation()}
+        onKeyDown={handleModalKeyDown}
       >
         <div className={styles.header}>
           <div className={styles.headerTitle}>
@@ -42,6 +84,7 @@ const NotificationDetailsModal = ({
           </div>
 
           <button
+            ref={closeButtonRef}
             type="button"
             className={styles.closeButton}
             onClick={onClose}
@@ -60,7 +103,7 @@ const NotificationDetailsModal = ({
             {notification.title}
           </h3>
 
-          <p className={styles.message}>
+          <p id="notification-message" className={styles.message}>
             {notification.message}
           </p>
 
